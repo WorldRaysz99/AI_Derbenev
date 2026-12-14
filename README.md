@@ -30,43 +30,43 @@
 AI_Derbenev
 ├──README.md
 |
-├──lab01/
+├──Lab1/
 |  ├── README.md
 |
-├──lab02/
+├──Lab2/
 |  ├── README.md
 |
-├──lab03/
+├──Lab3/
 |  ├── README.md
 |
-├──lab04/
+├──Lab4/
 |  ├── README.md
 |
-├──lab05/
+├──Lab5/
 |  ├── README.md
 |
-├──lab06/
+├──Lab6/
 |  ├── README.md
 |
-├──lab07/
+├──Lab7/
 |  ├── README.md
 |
-├──lab08/
+├──Lab8/
 |  ├── README.md
 |
-├──lab09/
+├──Lab9/
 |  ├── README.md
 |
-├──lab10/
+├──Lab10/
 |  ├── README.md
 |
-├──lab11/
+├──Lab11/
 |  ├── README.md
 |
-├──lab12/
+├──Lab12/
 |  ├── README.md
 |
-├──lab13/
+├──Lab13/
 |  ├── README.md
 |
 ```
