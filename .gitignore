@@ -1,5 +1,17 @@
 # .gitignore
-.env
+Lab1/src/.env
+Lab2/.env
+Lab3/.env
+Lab4/.env
+Lab5/.env
+Lab6/.env
+Lab7/.env
+Lab8/.env
+Lab9/.env
+Lab10/.env
+Lab11/.env
+Lab12/.env
+Lab13/.env
 .venv/
 __pycache__/
 .idea/
