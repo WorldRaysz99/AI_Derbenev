@@ -1,0 +1,52 @@
+{
+  "before": {
+    "ts": "2026-12-17T02:03:39.420641",
+    "ram": {
+      "total_gb": 31.6,
+      "used_gb": 30.01,
+      "available_gb": 1.61,
+      "percent": 94.9
+    },
+    "cpu_percent": 0.7,
+    "gpu": [
+      {
+        "util_percent": 0,
+        "vram_used_mb": 7239,
+        "vram_total_mb": 8151,
+        "vram_used_gb": 7.07
+      }
+    ]
+  },
+  "after": {
+    "ts": "2026-12-17T02:03:51.038494",
+    "ram": {
+      "total_gb": 31.6,
+      "used_gb": 30.03,
+      "available_gb": 1.59,
+      "percent": 95.0
+    },
+    "cpu_percent": 1.2,
+    "gpu": [
+      {
+        "util_percent": 0,
+        "vram_used_mb": 7239,
+        "vram_total_mb": 8151,
+        "vram_used_gb": 7.07
+      }
+    ]
+  },
+  "during": {
+    "samples_n": 46,
+    "cpu_percent_avg": 12.3,
+    "cpu_percent_max": 16.4,
+    "ram_gb_avg": 29.72,
+    "ram_gb_max": 30.03,
+    "gpu_util_avg": 35.6,
+    "gpu_util_max": 85,
+    "vram_gb_max": 7.07
+  },
+  "warmup_latency_s": 10.443,
+  "generation_latency_s": 25.789,
+  "generation_tokens": 800,
+  "generation_error": null
+}
