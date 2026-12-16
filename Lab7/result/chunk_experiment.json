@@ -1,0 +1,372 @@
+{
+  "A_400": {
+    "chunk_size": 400,
+    "overlap": 80,
+    "n_chunks": 10,
+    "metrics": {
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "mrr": 0.0,
+      "per_query": [
+        {
+          "query_id": "q01",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q02",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q03",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q04",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q05",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        }
+      ],
+      "mean_latency_ms": 0.04
+    },
+    "search_top": {
+      "q01": [
+        {
+          "rank": 1,
+          "doc_id": "long_01_c0",
+          "score": 0.9038522243499756
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_01_c1",
+          "score": 0.8393956422805786
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_02_c1",
+          "score": 0.8364744186401367
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_04_c0",
+          "score": 0.832893431186676
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_02_c0",
+          "score": 0.8316432237625122
+        }
+      ],
+      "q02": [
+        {
+          "rank": 1,
+          "doc_id": "long_02_c0",
+          "score": 0.8941141963005066
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_02_c1",
+          "score": 0.8729501962661743
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_01_c0",
+          "score": 0.8255235552787781
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_03_c1",
+          "score": 0.8013636469841003
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_05_c1",
+          "score": 0.7969070076942444
+        }
+      ],
+      "q03": [
+        {
+          "rank": 1,
+          "doc_id": "long_02_c1",
+          "score": 0.8487548828125
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_03_c0",
+          "score": 0.8473435044288635
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_04_c1",
+          "score": 0.835016131401062
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_04_c0",
+          "score": 0.8314365148544312
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_01_c0",
+          "score": 0.8176608085632324
+        }
+      ],
+      "q04": [
+        {
+          "rank": 1,
+          "doc_id": "long_03_c1",
+          "score": 0.8381555080413818
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_01_c0",
+          "score": 0.8046691417694092
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_03_c0",
+          "score": 0.7934866547584534
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_04_c1",
+          "score": 0.7837258577346802
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_05_c0",
+          "score": 0.7780439257621765
+        }
+      ],
+      "q05": [
+        {
+          "rank": 1,
+          "doc_id": "long_04_c1",
+          "score": 0.8693007230758667
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_05_c0",
+          "score": 0.8402726650238037
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_01_c0",
+          "score": 0.7951747179031372
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_04_c0",
+          "score": 0.7915443181991577
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_01_c1",
+          "score": 0.7906237244606018
+        }
+      ]
+    }
+  },
+  "B_1000": {
+    "chunk_size": 1000,
+    "overlap": 200,
+    "n_chunks": 5,
+    "metrics": {
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "mrr": 0.0,
+      "per_query": [
+        {
+          "query_id": "q01",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q02",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q03",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q04",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        },
+        {
+          "query_id": "q05",
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "first_relevant_rank": null,
+          "rr": 0.0
+        }
+      ],
+      "mean_latency_ms": 0.04
+    },
+    "search_top": {
+      "q01": [
+        {
+          "rank": 1,
+          "doc_id": "long_01_c0",
+          "score": 0.8918850421905518
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_02_c0",
+          "score": 0.8526921272277832
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_04_c0",
+          "score": 0.8384830951690674
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_03_c0",
+          "score": 0.817764163017273
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_05_c0",
+          "score": 0.8020433187484741
+        }
+      ],
+      "q02": [
+        {
+          "rank": 1,
+          "doc_id": "long_02_c0",
+          "score": 0.8907197713851929
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_01_c0",
+          "score": 0.8132575750350952
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_05_c0",
+          "score": 0.8007097244262695
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_03_c0",
+          "score": 0.7827221155166626
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_04_c0",
+          "score": 0.7753161191940308
+        }
+      ],
+      "q03": [
+        {
+          "rank": 1,
+          "doc_id": "long_03_c0",
+          "score": 0.8439264893531799
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_04_c0",
+          "score": 0.8355540633201599
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_02_c0",
+          "score": 0.8280901908874512
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_01_c0",
+          "score": 0.8184040784835815
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_05_c0",
+          "score": 0.796173095703125
+        }
+      ],
+      "q04": [
+        {
+          "rank": 1,
+          "doc_id": "long_03_c0",
+          "score": 0.8284987211227417
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_04_c0",
+          "score": 0.7931387424468994
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_01_c0",
+          "score": 0.7903658151626587
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_05_c0",
+          "score": 0.7838186621665955
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_02_c0",
+          "score": 0.7785003781318665
+        }
+      ],
+      "q05": [
+        {
+          "rank": 1,
+          "doc_id": "long_05_c0",
+          "score": 0.8327677249908447
+        },
+        {
+          "rank": 2,
+          "doc_id": "long_04_c0",
+          "score": 0.8106414079666138
+        },
+        {
+          "rank": 3,
+          "doc_id": "long_01_c0",
+          "score": 0.7873635292053223
+        },
+        {
+          "rank": 4,
+          "doc_id": "long_02_c0",
+          "score": 0.7759678363800049
+        },
+        {
+          "rank": 5,
+          "doc_id": "long_03_c0",
+          "score": 0.7754722237586975
+        }
+      ]
+    }
+  }
+}

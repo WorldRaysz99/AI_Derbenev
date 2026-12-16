@@ -1,247 +1,421 @@
+"""
+Lab 7: Эмбеддинги и семантический поиск.
+Модель: intfloat/multilingual-e5-small (384 dim, с префиксами query:/passage:).
+"""
+
 import os
-import time
 import json
-import csv
+import time
 from pathlib import Path
 from datetime import datetime
-from dotenv import load_dotenv
-from openai import OpenAI
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from sentence_transformers import SentenceTransformer
+
+try:
+    import faiss
+    HAS_FAISS = True
+except ImportError:
+    HAS_FAISS = False
 
 # ---------- Пути ----------
-SCRIPT_DIR = Path(__file__).resolve().parent          # .../Lab2/src
-LAB2_DIR = SCRIPT_DIR.parent                          # .../Lab2
-PROJECT_ROOT = LAB2_DIR.parent                        # .../AI_Derbenev
-
-# Ищем .env в корне проекта (на случай файла без точки — тоже проверим)
-ENV_PATH = PROJECT_ROOT / ".env"
-if not ENV_PATH.is_file():
-    alt = PROJECT_ROOT / "env"
-    if alt.is_file():
-        ENV_PATH = alt
-
-RESULT_DIR = LAB2_DIR / "result"
+SCRIPT_DIR = Path(__file__).resolve().parent
+LAB7_DIR = SCRIPT_DIR.parent
+DATA_DIR = LAB7_DIR / "data"
+RESULT_DIR = LAB7_DIR / "result"
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
-RESULTS_CSV = RESULT_DIR / "results.csv"
-RESULTS_JSON = RESULT_DIR / "results.json"
+CORPUS_PATH = DATA_DIR / "corpus.json"
+QUERIES_PATH = DATA_DIR / "queries.json"
+CORPUS_DEV_PATH = DATA_DIR / "corpus_dev.json"
 
-if not ENV_PATH.is_file():
-    raise FileNotFoundError(
-        f"Файл .env не найден. Ожидался: {PROJECT_ROOT / '.env'}"
-    )
+RESULTS_PATH = RESULT_DIR / "search_results.json"
+METRICS_PATH = RESULT_DIR / "metrics.json"
+CHUNK_PATH = RESULT_DIR / "chunk_experiment.json"
+FAISS_PATH = RESULT_DIR / "faiss_comparison.json"
+INDIV_PATH = RESULT_DIR / "individual.json"
+EXAMPLES_MD = RESULT_DIR / "examples.md"
 
-# override=True: значения из .env важнее системных/из PyCharm Run Configuration
-# utf-8-sig: корректно читает файлы с BOM из Блокнота Windows
-loaded = load_dotenv(ENV_PATH, override=True, encoding="utf-8-sig")
+MODEL_NAME = "intfloat/multilingual-e5-small"
 
-client = OpenAI(
-    api_key=os.getenv("LLM_API_KEY"),
-    base_url=os.getenv("LLM_BASE_URL"),
-)
-MODEL = os.getenv("LLM_MODEL")
+# ---------- Модель ----------
+def load_model():
+    print(f"Загрузка модели: {MODEL_NAME}")
+    t0 = time.perf_counter()
+    model = SentenceTransformer(MODEL_NAME)
+    print(f"  загружена за {time.perf_counter() - t0:.2f} с, размерность: {model.get_sentence_embedding_dimension()}")
+    return model
 
 
-# ---------- Базовая функция вызова ----------
-def ask_model(prompt: str, system: str = "", temperature=None, max_tokens=None):
-    kwargs = {
-        "model": MODEL,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": prompt},
-        ],
+def uses_prefix(model_name: str) -> bool:
+    """E5-модели требуют префиксы query:/passage:."""
+    return "e5" in model_name.lower()
+
+
+def encode_passages(model, texts, model_name=MODEL_NAME):
+    if uses_prefix(model_name):
+        texts = [f"passage: {t}" for t in texts]
+    t0 = time.perf_counter()
+    emb = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+    return emb.astype(np.float32), time.perf_counter() - t0
+
+
+def encode_queries(model, texts, model_name=MODEL_NAME):
+    if uses_prefix(model_name):
+        texts = [f"query: {t}" for t in texts]
+    return model.encode(texts, normalize_embeddings=True, show_progress_bar=False).astype(np.float32)
+
+
+# ---------- Поиск ----------
+def semantic_search(query_emb, doc_emb, documents, k=5):
+    scores = doc_emb @ query_emb  # cosine, если нормализовано
+    order = np.argsort(-scores)[:k]
+    return [{
+        "rank": i + 1,
+        "doc_id": documents[j]["id"],
+        "score": float(scores[j]),
+        "text": documents[j]["text"],
+        "category": documents[j].get("category", ""),
+    } for i, j in enumerate(order)]
+
+
+def build_tfidf(documents):
+    vec = TfidfVectorizer(ngram_range=(1, 2), max_features=5000, sublinear_tf=True)
+    matrix = vec.fit_transform([d["text"] for d in documents])
+    return vec, matrix
+
+
+def keyword_search(query, vec, matrix, documents, k=5):
+    q = vec.transform([query])
+    scores = cosine_similarity(q, matrix)[0]
+    order = np.argsort(-scores)[:k]
+    return [{
+        "rank": i + 1,
+        "doc_id": documents[j]["id"],
+        "score": float(scores[j]),
+        "text": documents[j]["text"],
+        "category": documents[j].get("category", ""),
+    } for i, j in enumerate(order)]
+
+
+# ---------- Метрики ----------
+def compute_metrics(top_ids_per_query, relevant_sets, k=3, latencies=None):
+    """top_ids_per_query: dict[query_id -> list[doc_id] в порядке ранга]
+       relevant_sets: dict[query_id -> set(relevant)]"""
+    prec, rec, rr = [], [], []
+    per_query = []
+    for qid, top_ids in top_ids_per_query.items():
+        rel = relevant_sets[qid]
+        top_k = top_ids[:k]
+        rel_in_k = sum(1 for x in top_k if x in rel)
+        p = rel_in_k / k
+        r = rel_in_k / len(rel) if rel else 0.0
+        first_rank = None
+        for i, x in enumerate(top_ids, 1):
+            if x in rel:
+                first_rank = i
+                break
+        rr_q = 1.0 / first_rank if first_rank else 0.0
+        prec.append(p)
+        rec.append(r)
+        rr.append(rr_q)
+        per_query.append({
+            "query_id": qid,
+            "precision@3": round(p, 4),
+            "recall@3": round(r, 4),
+            "first_relevant_rank": first_rank,
+            "rr": round(rr_q, 4),
+        })
+    out = {
+        "precision@3": round(float(np.mean(prec)), 4) if prec else 0.0,
+        "recall@3": round(float(np.mean(rec)), 4) if rec else 0.0,
+        "mrr": round(float(np.mean(rr)), 4) if rr else 0.0,
+        "per_query": per_query,
     }
-    if temperature is not None:
-        kwargs["temperature"] = temperature
-    if max_tokens is not None:
-        kwargs["max_tokens"] = max_tokens
-
-    started = time.perf_counter()
-    error = None
-    answer = None
-    usage = None
-    try:
-        response = client.chat.completions.create(**kwargs)
-        latency = time.perf_counter() - started
-        answer = response.choices[0].message.content
-        if hasattr(response, "usage") and response.usage:
-            usage = {
-                "prompt_tokens": response.usage.prompt_tokens,
-                "completion_tokens": response.usage.completion_tokens,
-                "total_tokens": response.usage.total_tokens,
-            }
-    except Exception as e:
-        latency = time.perf_counter() - started
-        error = str(e)
-    return answer, latency, usage, error
+    if latencies:
+        out["mean_latency_ms"] = round(float(np.mean(latencies)) * 1000, 2)
+    return out
 
 
-# ---------- Сохранение результатов ----------
-def save_result(record: dict):
-    file_exists = RESULTS_CSV.is_file()
-    with open(RESULTS_CSV, "a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "timestamp", "model", "experiment", "temperature", "max_tokens",
-            "system_id", "repeat", "latency_s", "answer", "error",
-            "prompt_tokens", "completion_tokens", "total_tokens"
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow(record)
-
-    data = []
-    if RESULTS_JSON.is_file():
-        with open(RESULTS_JSON, "r", encoding="utf-8") as f:
-            try:
-                data = json.load(f)
-            except json.JSONDecodeError:
-                data = []
-    data.append(record)
-    with open(RESULTS_JSON, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+# ---------- Эксперимент с фрагментами ----------
+def chunk_text(text, chunk_size, overlap):
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = min(start + chunk_size, len(text))
+        chunks.append(text[start:end])
+        if end == len(text):
+            break
+        start = end - overlap
+    return chunks
 
 
-def make_record(experiment, system_id, repeat, answer, latency, usage, error,
-                temperature=None, max_tokens=None):
+def run_chunk_experiment(long_docs, queries, model):
+    """long_docs: список документов; queries: list of dict {id, query, relevant}"""
+    results = {}
+    for scheme_name, chunk_size, overlap in [("A_400", 400, 80), ("B_1000", 1000, 200)]:
+        print(f"  Схема {scheme_name} (size={chunk_size}, overlap={overlap}):")
+        chunks = []
+        for doc in long_docs:
+            for i, piece in enumerate(chunk_text(doc["text"], chunk_size, overlap)):
+                chunks.append({
+                    "id": f"{doc['id']}_c{i}",
+                    "doc_id": doc["id"],
+                    "text": piece,
+                })
+        print(f"    фрагментов: {len(chunks)}")
+        emb, _ = encode_passages(model, [c["text"] for c in chunks])
+
+        # для запроса релевантны все фрагменты исходного документа
+        top_ids_per_query = {}
+        latencies = []
+        search_top = {}
+        for q in queries:
+            q_emb = encode_queries(model, [q["query"]])[0]
+            t0 = time.perf_counter()
+            res = semantic_search(q_emb, emb, chunks, k=5)
+            latencies.append(time.perf_counter() - t0)
+            top_ids_per_query[q["id"]] = [r["doc_id"] for r in res]
+            search_top[q["id"]] = [{"rank": r["rank"], "doc_id": r["doc_id"], "score": r["score"]} for r in res]
+
+        # эталон — множество doc_id из relevant
+        relevant_sets = {q["id"]: set(q["relevant"]) for q in queries}
+        metrics = compute_metrics(top_ids_per_query, relevant_sets, k=3, latencies=latencies)
+        results[scheme_name] = {
+            "chunk_size": chunk_size,
+            "overlap": overlap,
+            "n_chunks": len(chunks),
+            "metrics": metrics,
+            "search_top": search_top,
+        }
+        print(f"    P@3={metrics['precision@3']}, R@3={metrics['recall@3']}, MRR={metrics['mrr']}")
+    return results
+
+
+# ---------- FAISS ----------
+def faiss_search_experiment(doc_emb, query_emb, documents, k=5):
+    if not HAS_FAISS:
+        return {"available": False, "reason": "faiss-cpu не установлен"}
+    dim = doc_emb.shape[1]
+    index = faiss.IndexFlatIP(dim)  # inner product = cosine для нормализованных
+    index.add(doc_emb)
+
+    t0 = time.perf_counter()
+    scores, idx = index.search(query_emb.reshape(1, -1), k)
+    elapsed_faiss = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    scores_np = doc_emb @ query_emb
+    order_np = np.argsort(-scores_np)[:k]
+    elapsed_np = time.perf_counter() - t0
+
     return {
-        "timestamp": datetime.now().isoformat(),
-        "model": MODEL,
-        "experiment": experiment,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "system_id": system_id,
-        "repeat": repeat,
-        "latency_s": round(latency, 4),
-        "answer": answer,
-        "error": error,
-        "prompt_tokens": usage["prompt_tokens"] if usage else None,
-        "completion_tokens": usage["completion_tokens"] if usage else None,
-        "total_tokens": usage["total_tokens"] if usage else None,
+        "available": True,
+        "faiss_ms": round(elapsed_faiss * 1000, 3),
+        "numpy_ms": round(elapsed_np * 1000, 3),
+        "faiss_top_ids": [documents[int(i)]["id"] for i in idx[0]],
+        "numpy_top_ids": [documents[int(j)]["id"] for j in order_np],
+        "same_order": list(idx[0]) == list(order_np),
     }
 
 
-# ---------- Этап 1 ----------
-def stage1_baseline():
-    print("=== Этап 1: базовая конфигурация ===")
-    prompts = [
-        "Что такое информационная безопасность? Ответь кратко.",
-        "Перечисли три основных принципа ИБ.",
-        "Объясни, что такое фишинг, одним предложением.",
+# ---------- Основной прогон ----------
+def run_main_experiment(model):
+    print("\n=== Основной эксперимент ===")
+    corpus = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))["documents"]
+    queries = json.loads(QUERIES_PATH.read_text(encoding="utf-8"))["queries"]
+
+    texts = [d["text"] for d in corpus]
+    print(f"  Документов: {len(corpus)}")
+
+    doc_emb, encode_time = encode_passages(model, texts)
+    print(f"  Кодирование корпуса: {encode_time:.2f} с, shape: {doc_emb.shape}")
+
+    # TF-IDF
+    tfidf_vec, tfidf_matrix = build_tfidf(corpus)
+
+    # Поиск
+    sem_top, kw_top = {}, {}
+    sem_lat, kw_lat = [], []
+    query_embs = encode_queries(model, [q["query"] for q in queries])
+
+    for i, q in enumerate(queries):
+        q_emb = query_embs[i]
+        t0 = time.perf_counter()
+        sem = semantic_search(q_emb, doc_emb, corpus, k=5)
+        sem_lat.append(time.perf_counter() - t0)
+        sem_top[q["id"]] = sem
+
+        t0 = time.perf_counter()
+        kw = keyword_search(q["query"], tfidf_vec, tfidf_matrix, corpus, k=5)
+        kw_lat.append(time.perf_counter() - t0)
+        kw_top[q["id"]] = kw
+
+    # Метрики
+    relevant_sets = {q["id"]: set(q["relevant"]) for q in queries}
+    sem_metrics = compute_metrics(
+        {qid: [r["doc_id"] for r in sem_top[qid]] for qid in sem_top},
+        relevant_sets, k=3, latencies=sem_lat
+    )
+    kw_metrics = compute_metrics(
+        {qid: [r["doc_id"] for r in kw_top[qid]] for qid in kw_top},
+        relevant_sets, k=3, latencies=kw_lat
+    )
+
+    print(f"  Ключевой поиск:  P@3={kw_metrics['precision@3']}  R@3={kw_metrics['recall@3']}  MRR={kw_metrics['mrr']}  latency={kw_metrics['mean_latency_ms']} ms")
+    print(f"  Семантический:   P@3={sem_metrics['precision@3']}  R@3={sem_metrics['recall@3']}  MRR={sem_metrics['mrr']}  latency={sem_metrics['mean_latency_ms']} ms")
+
+    # FAISS
+    print("\n=== FAISS ===")
+    faiss_res = []
+    for i, q in enumerate(queries[:5]):  # первые 5 запросов для FAISS
+        res = faiss_search_experiment(doc_emb, query_embs[i], corpus, k=5)
+        res["query_id"] = q["id"]
+        faiss_res.append(res)
+    print(f"  FAISS: {'OK' if faiss_res[0].get('available') else faiss_res[0].get('reason')}")
+    if faiss_res[0].get("available"):
+        print(f"  FAISS vs NumPy: same_order={faiss_res[0]['same_order']}, "
+              f"FAISS={faiss_res[0]['faiss_ms']} ms, NumPy={faiss_res[0]['numpy_ms']} ms")
+
+    return {
+        "model": MODEL_NAME,
+        "embedding_dim": int(doc_emb.shape[1]),
+        "n_documents": len(corpus),
+        "encode_time_s": round(encode_time, 3),
+        "semantic_metrics": sem_metrics,
+        "keyword_metrics": kw_metrics,
+        "semantic_top": sem_top,
+        "keyword_top": kw_top,
+        "faiss": faiss_res,
+    }
+
+
+# ---------- Индивидуальное задание ----------
+def run_individual(model):
+    print("\n=== Индивидуальное задание (безопасная разработка) ===")
+    corpus = json.loads(CORPUS_DEV_PATH.read_text(encoding="utf-8"))["documents"]
+    queries = json.loads(CORPUS_DEV_PATH.read_text(encoding="utf-8"))["queries"]
+
+    texts = [d["text"] for d in corpus]
+    doc_emb, encode_time = encode_passages(model, texts)
+    query_embs = encode_queries(model, [q["query"] for q in queries])
+
+    sem_top = {}
+    lat = []
+    for i, q in enumerate(queries):
+        t0 = time.perf_counter()
+        sem_top[q["id"]] = semantic_search(query_embs[i], doc_emb, corpus, k=5)
+        lat.append(time.perf_counter() - t0)
+
+    relevant_sets = {q["id"]: set(q["relevant"]) for q in queries}
+    sem_metrics = compute_metrics(
+        {qid: [r["doc_id"] for r in sem_top[qid]] for qid in sem_top},
+        relevant_sets, k=3, latencies=lat
+    )
+    print(f"  Семантический: P@3={sem_metrics['precision@3']}  R@3={sem_metrics['recall@3']}  MRR={sem_metrics['mrr']}")
+    return {
+        "corpus_size": len(corpus),
+        "queries_n": len(queries),
+        "encode_time_s": round(encode_time, 3),
+        "semantic_metrics": sem_metrics,
+        "semantic_top": sem_top,
+    }
+
+
+# ---------- Эксперимент с фрагментами (на длинных документах) ----------
+def run_chunking_experiment(model):
+    """Возьмём 5 «длинных» документов (склеим по 2-3 из корпуса) и разобьём."""
+    corpus = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))["documents"]
+    # склеим соседние документы в длинные тексты (3000+ символов)
+    groups = [
+        ("long_01", " ".join(d["text"] for d in corpus[0:5])),
+        ("long_02", " ".join(d["text"] for d in corpus[5:10])),
+        ("long_03", " ".join(d["text"] for d in corpus[10:15])),
+        ("long_04", " ".join(d["text"] for d in corpus[15:20])),
+        ("long_05", " ".join(d["text"] for d in corpus[20:25])),
     ]
-    for i, prompt in enumerate(prompts, 1):
-        ans, lat, usage, err = ask_model(prompt, system="")
-        rec = make_record("baseline", "sys_default", i, ans, lat, usage, err)
-        save_result(rec)
-        print(f"[{i}] latency={lat:.2f}s error={err}")
+    long_docs = [{"id": gid, "text": text} for gid, text in groups]
 
-
-# ---------- Этап 2 ----------
-def stage2_system_prompt():
-    print("=== Этап 2: system prompt ===")
-    user_prompt = (
-        "Событие: в 03:17 зафиксировано 25 неудачных попыток входа в учётную "
-        "запись admin с одного IP, после чего произошёл успешный вход. "
-        "Проанализируй ситуацию."
-    )
-    systems = {
-        "sys_01": "Отвечай на запрос пользователя.",
-        "sys_02": (
-            "Ты ассистент аналитика ИБ. Отвечай не более чем в 5 пунктах. "
-            "Для каждого пункта укажи риск и рекомендуемое действие."
-        ),
-        "sys_03": (
-            "Ты ассистент аналитика ИБ. Не выдумывай недостающие данные. "
-            "Явно отделяй факты от предположений. Ответ верни в формате: "
-            "Факты / Гипотезы / Действия."
-        ),
+    # Используем те же 10 запросов, эталоны — по группам
+    query_to_group = {
+        "q01": "long_01", "q02": "long_02", "q03": "long_03",
+        "q04": "long_04", "q05": "long_05",
     }
-    for sys_id, system in systems.items():
-        ans, lat, usage, err = ask_model(user_prompt, system=system)
-        rec = make_record("system_prompt", sys_id, 1, ans, lat, usage, err)
-        save_result(rec)
-        print(f"{sys_id}: latency={lat:.2f}s error={err}")
+    queries = json.loads(QUERIES_PATH.read_text(encoding="utf-8"))["queries"]
+    sub_queries = [q for q in queries if q["id"] in query_to_group]
+    for q in sub_queries:
+        q["relevant"] = [query_to_group[q["id"]]]
+
+    print("\n=== Эксперимент с размером фрагмента ===")
+    print(f"  Длинных документов: {len(long_docs)}, средняя длина: {np.mean([len(d['text']) for d in long_docs]):.0f} символов")
+    return run_chunk_experiment(long_docs, sub_queries, model)
 
 
-# ---------- Этап 3 ----------
-def stage3_temperature():
-    print("=== Этап 3: temperature ===")
-    prompt = (
-        "Предложи пять названий сервиса для автоматического анализа журналов "
-        "событий информационной безопасности. Для каждого названия дай "
-        "пояснение в одном предложении."
-    )
-    temperatures = [0.0, 0.3, 0.7, 1.0]
-    repeats = 5
-    for temp in temperatures:
-        for r in range(1, repeats + 1):
-            ans, lat, usage, err = ask_model(prompt, system="", temperature=temp)
-            rec = make_record("temperature", "sys_none", r, ans, lat, usage, err,
-                              temperature=temp)
-            save_result(rec)
-            print(f"T={temp} repeat={r} latency={lat:.2f}s error={err}")
+# ---------- Сохранение ----------
+def save_json(obj, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2, default=str)
+    print(f"  {path.name}")
 
 
-# ---------- Этап 4 ----------
-def stage4_max_tokens():
-    print("=== Этап 4: max_tokens ===")
-    prompt = (
-        "Объясни студенту 4 курса архитектуру RAG-системы: ingestion, "
-        "chunking, embeddings, vector database, retrieval, prompt construction "
-        "и generation. Для каждого этапа укажи его назначение и одну типичную "
-        "ошибку."
-    )
-    limits = [100, 400, 1200]
-    for limit in limits:
-        ans, lat, usage, err = ask_model(prompt, system="", max_tokens=limit)
-        rec = make_record("max_tokens", "sys_none", 1, ans, lat, usage, err,
-                          max_tokens=limit)
-        save_result(rec)
-        print(f"max_tokens={limit} latency={lat:.2f}s error={err}")
+def save_examples(main_res):
+    lines = ["# Примеры результатов\n", f"\nМодель: `{main_res['model']}`, размерность: {main_res['embedding_dim']}\n"]
+    # Топ-3 для 5 запросов — семантический vs ключевой
+    queries_sample = json.loads(QUERIES_PATH.read_text(encoding="utf-8"))["queries"][:5]
+    for q in queries_sample:
+        qid = q["id"]
+        lines.append(f"\n## {qid}: {q['query']}\n")
+        lines.append(f"\n**Релевантные (эталон):** {', '.join(q['relevant'])}\n")
+        lines.append("\n### Семантический поиск\n")
+        lines.append("| Rank | Doc | Score | Category | Text |\n|---:|---|---:|---|---|\n")
+        for r in main_res["semantic_top"][qid][:3]:
+            lines.append(f"| {r['rank']} | {r['doc_id']} | {r['score']:.3f} | {r['category']} | {r['text'][:100]}... |\n")
+        lines.append("\n### Ключевой поиск (TF-IDF)\n")
+        lines.append("| Rank | Doc | Score | Category | Text |\n|---:|---|---:|---|---|\n")
+        for r in main_res["keyword_top"][qid][:3]:
+            lines.append(f"| {r['rank']} | {r['doc_id']} | {r['score']:.3f} | {r['category']} | {r['text'][:100]}... |\n")
+    EXAMPLES_MD.write_text("".join(lines), encoding="utf-8")
+    print(f"  {EXAMPLES_MD.name}")
 
 
-# ---------- Этап 5 ----------
-def stage5_practical_config():
-    print("=== Этап 5: практическая конфигурация ===")
-    system = (
-        "Ты ассистент аналитика ИБ. Отвечай кратко, не более 7 пунктов. "
-        "Не выдумывай факты. Если данных недостаточно — укажи это. "
-        "Формат ответа: Факты / Гипотезы / Действия."
-    )
-    user_prompt = (
-        "Событие: в 03:17 зафиксировано 25 неудачных попыток входа в учётную "
-        "запись admin с одного IP, после чего произошёл успешный вход. "
-        "Проанализируй ситуацию."
-    )
-    ans, lat, usage, err = ask_model(
-        user_prompt, system=system, temperature=0.0, max_tokens=500
-    )
-    rec = make_record("practical_config", "sys_practical", 1, ans, lat, usage, err,
-                      temperature=0.0, max_tokens=500)
-    save_result(rec)
-    print(f"practical: latency={lat:.2f}s error={err}")
-
-
+# ---------- Main ----------
 if __name__ == "__main__":
-    if not ENV_PATH.is_file():
-        raise FileNotFoundError(f".env не найден по пути: {ENV_PATH}")
-    if not MODEL:
-        raise ValueError("LLM_MODEL не задан в .env")
+    print("=" * 60)
+    print("Lab 7: Embeddings & Semantic Search")
+    print("=" * 60)
 
-    print(f"Модель:     {MODEL}")
-    print(f".env:       {ENV_PATH}")
-    print(f"Результаты: {RESULT_DIR}")
-    print()
+    model = load_model()
 
-    # Чистый прогон — раскомментируйте, если нужно обнулить старые результаты
-    # for p in (RESULTS_CSV, RESULTS_JSON):
-    #     if p.is_file():
-    #         p.unlink()
+    # 1. Основной эксперимент
+    main_res = run_main_experiment(model)
+    save_json(main_res, RESULTS_PATH)
+    save_json({
+        "semantic": main_res["semantic_metrics"],
+        "keyword": main_res["keyword_metrics"],
+        "model": main_res["model"],
+        "embedding_dim": main_res["embedding_dim"],
+        "n_documents": main_res["n_documents"],
+        "encode_time_s": main_res["encode_time_s"],
+    }, METRICS_PATH)
+    save_examples(main_res)
 
-    stage1_baseline()
-    stage2_system_prompt()
-    stage3_temperature()
-    stage4_max_tokens()
-    stage5_practical_config()
+    # 2. Индивидуальное задание
+    indiv_res = run_individual(model)
+    save_json(indiv_res, INDIV_PATH)
 
-    print("\nГотово. Результаты:")
-    print(" ", RESULTS_CSV)
-    print(" ", RESULTS_JSON)
+    # 3. Фрагменты
+    chunk_res = run_chunking_experiment(model)
+    save_json(chunk_res, CHUNK_PATH)
+
+    # 4. FAISS
+    save_json(main_res["faiss"], FAISS_PATH)
+
+    print("\n=== Готово ===")
+    print(f"  {RESULTS_PATH}")
+    print(f"  {METRICS_PATH}")
+    print(f"  {CHUNK_PATH}")
+    print(f"  {FAISS_PATH}")
+    print(f"  {INDIV_PATH}")
+    print(f"  {EXAMPLES_MD}")

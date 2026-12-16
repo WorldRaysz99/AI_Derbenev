@@ -1,0 +1,235 @@
+{
+  "corpus_size": 15,
+  "queries_n": 5,
+  "encode_time_s": 0.081,
+  "semantic_metrics": {
+    "precision@3": 0.4,
+    "recall@3": 0.9,
+    "mrr": 1.0,
+    "per_query": [
+      {
+        "query_id": "dev_q1",
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0
+      },
+      {
+        "query_id": "dev_q2",
+        "precision@3": 0.6667,
+        "recall@3": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0
+      },
+      {
+        "query_id": "dev_q3",
+        "precision@3": 0.3333,
+        "recall@3": 0.5,
+        "first_relevant_rank": 1,
+        "rr": 1.0
+      },
+      {
+        "query_id": "dev_q4",
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0
+      },
+      {
+        "query_id": "dev_q5",
+        "precision@3": 0.3333,
+        "recall@3": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0
+      }
+    ],
+    "mean_latency_ms": 0.07
+  },
+  "semantic_top": {
+    "dev_q1": [
+      {
+        "rank": 1,
+        "doc_id": "dev01",
+        "score": 0.8611522912979126,
+        "text": "Параметризованные SQL-запросы и ORM предотвращают SQL-инъекции в веб-приложениях.",
+        "category": ""
+      },
+      {
+        "rank": 2,
+        "doc_id": "dev10",
+        "score": 0.8363975286483765,
+        "text": "Заголовки безопасности (HSTS, CSP, X-Content-Type-Options) снижают поверхность атаки на веб-приложение.",
+        "category": ""
+      },
+      {
+        "rank": 3,
+        "doc_id": "dev07",
+        "score": 0.8327579498291016,
+        "text": "Проверка конфигураций инфраструктуры как кода (IaC) выявляет открытые порты и небезопасные настройки.",
+        "category": ""
+      },
+      {
+        "rank": 4,
+        "doc_id": "dev11",
+        "score": 0.8232033252716064,
+        "text": "Rate limiting на endpoint авторизации замедляет brute-force и credential stuffing атаки.",
+        "category": ""
+      },
+      {
+        "rank": 5,
+        "doc_id": "dev05",
+        "score": 0.822299599647522,
+        "text": "Статический анализ кода SAST запускается в CI для раннего обнаружения типовых уязвимостей.",
+        "category": ""
+      }
+    ],
+    "dev_q2": [
+      {
+        "rank": 1,
+        "doc_id": "dev03",
+        "score": 0.8945540189743042,
+        "text": "API-ключи и токены хранятся в переменных окружения или secret manager, но не в репозитории.",
+        "category": ""
+      },
+      {
+        "rank": 2,
+        "doc_id": "dev11",
+        "score": 0.8414570689201355,
+        "text": "Rate limiting на endpoint авторизации замедляет brute-force и credential stuffing атаки.",
+        "category": ""
+      },
+      {
+        "rank": 3,
+        "doc_id": "dev08",
+        "score": 0.8369330167770386,
+        "text": "Логи приложений не должны содержать пароли, токены, полные номера карт и другие секреты.",
+        "category": ""
+      },
+      {
+        "rank": 4,
+        "doc_id": "dev15",
+        "score": 0.8325006365776062,
+        "text": "Принцип наименьших привилегий распространяется и на сервисные учётные записи CI/CD.",
+        "category": ""
+      },
+      {
+        "rank": 5,
+        "doc_id": "dev01",
+        "score": 0.8272397518157959,
+        "text": "Параметризованные SQL-запросы и ORM предотвращают SQL-инъекции в веб-приложениях.",
+        "category": ""
+      }
+    ],
+    "dev_q3": [
+      {
+        "rank": 1,
+        "doc_id": "dev10",
+        "score": 0.9053511619567871,
+        "text": "Заголовки безопасности (HSTS, CSP, X-Content-Type-Options) снижают поверхность атаки на веб-приложение.",
+        "category": ""
+      },
+      {
+        "rank": 2,
+        "doc_id": "dev01",
+        "score": 0.8520565032958984,
+        "text": "Параметризованные SQL-запросы и ORM предотвращают SQL-инъекции в веб-приложениях.",
+        "category": ""
+      },
+      {
+        "rank": 3,
+        "doc_id": "dev11",
+        "score": 0.830166757106781,
+        "text": "Rate limiting на endpoint авторизации замедляет brute-force и credential stuffing атаки.",
+        "category": ""
+      },
+      {
+        "rank": 4,
+        "doc_id": "dev07",
+        "score": 0.8289530277252197,
+        "text": "Проверка конфигураций инфраструктуры как кода (IaC) выявляет открытые порты и небезопасные настройки.",
+        "category": ""
+      },
+      {
+        "rank": 5,
+        "doc_id": "dev13",
+        "score": 0.8246520161628723,
+        "text": "Пентест веб-приложения проводится перед крупными релизами и после архитектурных изменений.",
+        "category": ""
+      }
+    ],
+    "dev_q4": [
+      {
+        "rank": 1,
+        "doc_id": "dev04",
+        "score": 0.8701848387718201,
+        "text": "Перед релизом зависимости проверяются на известные уязвимости CVE, устаревшие пакеты обновляются.",
+        "category": ""
+      },
+      {
+        "rank": 2,
+        "doc_id": "dev07",
+        "score": 0.8564543128013611,
+        "text": "Проверка конфигураций инфраструктуры как кода (IaC) выявляет открытые порты и небезопасные настройки.",
+        "category": ""
+      },
+      {
+        "rank": 3,
+        "doc_id": "dev05",
+        "score": 0.8427891135215759,
+        "text": "Статический анализ кода SAST запускается в CI для раннего обнаружения типовых уязвимостей.",
+        "category": ""
+      },
+      {
+        "rank": 4,
+        "doc_id": "dev11",
+        "score": 0.8325581550598145,
+        "text": "Rate limiting на endpoint авторизации замедляет brute-force и credential stuffing атаки.",
+        "category": ""
+      },
+      {
+        "rank": 5,
+        "doc_id": "dev01",
+        "score": 0.8287219405174255,
+        "text": "Параметризованные SQL-запросы и ORM предотвращают SQL-инъекции в веб-приложениях.",
+        "category": ""
+      }
+    ],
+    "dev_q5": [
+      {
+        "rank": 1,
+        "doc_id": "dev11",
+        "score": 0.8808106184005737,
+        "text": "Rate limiting на endpoint авторизации замедляет brute-force и credential stuffing атаки.",
+        "category": ""
+      },
+      {
+        "rank": 2,
+        "doc_id": "dev08",
+        "score": 0.8246582746505737,
+        "text": "Логи приложений не должны содержать пароли, токены, полные номера карт и другие секреты.",
+        "category": ""
+      },
+      {
+        "rank": 3,
+        "doc_id": "dev09",
+        "score": 0.8211635947227478,
+        "text": "CORS-политика должна явно указывать разрешённые источники, а не использовать wildcard.",
+        "category": ""
+      },
+      {
+        "rank": 4,
+        "doc_id": "dev03",
+        "score": 0.8170831203460693,
+        "text": "API-ключи и токены хранятся в переменных окружения или secret manager, но не в репозитории.",
+        "category": ""
+      },
+      {
+        "rank": 5,
+        "doc_id": "dev01",
+        "score": 0.8146345615386963,
+        "text": "Параметризованные SQL-запросы и ORM предотвращают SQL-инъекции в веб-приложениях.",
+        "category": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "available": false,
+    "reason": "faiss-cpu не установлен",
+    "query_id": "q01"
+  },
+  {
+    "available": false,
+    "reason": "faiss-cpu не установлен",
+    "query_id": "q02"
+  },
+  {
+    "available": false,
+    "reason": "faiss-cpu не установлен",
+    "query_id": "q03"
+  },
+  {
+    "available": false,
+    "reason": "faiss-cpu не установлен",
+    "query_id": "q04"
+  },
+  {
+    "available": false,
+    "reason": "faiss-cpu не установлен",
+    "query_id": "q05"
+  }
+]
