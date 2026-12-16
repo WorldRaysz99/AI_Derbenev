@@ -1,0 +1,32 @@
+[
+  {
+    "name": "dense_600_100_k4",
+    "n_total": 20,
+    "avg_score": 2.0,
+    "citations_valid_pct": 100.0,
+    "correct_source_pct": 100.0,
+    "refusal_pct": 100.0,
+    "avg_latency_s": 17.02,
+    "avg_context_chars": 2340.8
+  },
+  {
+    "name": "dense_300_100_k4",
+    "n_total": 20,
+    "avg_score": 2.0,
+    "citations_valid_pct": 100.0,
+    "correct_source_pct": 100.0,
+    "refusal_pct": 100.0,
+    "avg_latency_s": 14.47,
+    "avg_context_chars": 1265.8
+  },
+  {
+    "name": "hybrid_600_100_k4",
+    "n_total": 20,
+    "avg_score": 2.0,
+    "citations_valid_pct": 100.0,
+    "correct_source_pct": 100.0,
+    "refusal_pct": 100.0,
+    "avg_latency_s": 15.21,
+    "avg_context_chars": 2354.6
+  }
+]

@@ -1,0 +1,1841 @@
+{
+  "dense_600_100_k4": [
+    {
+      "qid": "Q01",
+      "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+      "answer": "При подозрении на компрометацию учётной записи необходимо:\n* принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1];\n* если пользователь сообщил о краже пароля — заблокировать учётную запись до выяснения обстоятельств и инициировать процедуру сброса пароля [S1];\n* после сброса пароля проверить журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S1].",
+      "latency_s": 25.724,
+      "context_chars": 2481,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_04_c00",
+        "long_03_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_04",
+        "long_03",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q02",
+      "question": "Как часто и каким образом следует проверять резервные копии?",
+      "answer": "Резервные копии критичных систем необходимо проверять путем восстановления на тестовой площадке [S1]. Проверка восстановления должна выполняться не реже одного раза в квартал, а результаты проверки следует фиксировать в журнале [S1].",
+      "latency_s": 14.456,
+      "context_chars": 2385,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_07_c00",
+        "long_01_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_07",
+        "long_01",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q03",
+      "question": "Какие требования предъявляются к аутентификации администраторов?",
+      "answer": "Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером [S1].",
+      "latency_s": 46.152,
+      "context_chars": 2478,
+      "retrieved_chunks": [
+        "long_03_c00",
+        "long_06_c00",
+        "long_04_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_06",
+        "long_04",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_02",
+        "long_03"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q04",
+      "question": "Какие правила должны применяться к межсетевому экрану?",
+      "answer": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S1]. Правила firewall подлежат пересмотру при изменении архитектуры системы, а устаревшие правила следует удалять [S2].",
+      "latency_s": 13.352,
+      "context_chars": 2412,
+      "retrieved_chunks": [
+        "long_03_c00",
+        "long_04_c00",
+        "long_05_c00",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_04",
+        "long_05",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_03",
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q05",
+      "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+      "answer": "Процесс реагирования на инцидент включает следующие этапы и требования:\n\n* **Начало реагирования:** процесс начинается с классификации события и назначения ответственного аналитика [S3].\n* **Действия при обнаружении:** необходимо изолировать затронутый хост от сети, при этом важно сохранить образ памяти для последующей форензики [S3].\n* **Документирование:** каждый инцидент должен быть задокументирован, включая время обнаружения, совершенные действия, принятые меры и итоговые выводы [S1].\n* **Эскалация:** инцидент передается на уровень руководства в случае возникновения риска утечки данных или простоя критичных сервисов [S1].\n* **Завершение и предотвращение:** после устранения инцидента проводится разбор причин и обновляются регламенты для предотвращения повторных случаев [S1].",
+      "latency_s": 26.201,
+      "context_chars": 2289,
+      "retrieved_chunks": [
+        "long_05_c00",
+        "long_07_c00",
+        "long_04_c00",
+        "long_08_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_05",
+        "long_07",
+        "long_04",
+        "long_08"
+      ],
+      "expected_long_ids": [
+        "long_04",
+        "long_05"
+      ],
+      "evaluation": {
+        "citations": [
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q06",
+      "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+      "answer": "При передаче данных между внешними системами должно использоваться шифрование TLS версии не ниже 1.2 [S2]. При этом использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается [S1].",
+      "latency_s": 17.998,
+      "context_chars": 2366,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_02_c00",
+        "long_04_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_02",
+        "long_04"
+      ],
+      "expected_long_ids": [
+        "long_05",
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          2,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q07",
+      "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+      "answer": "Для защиты веб-приложений от SQL-инъекций необходимо использовать параметризованные запросы и ORM [S1]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S1].",
+      "latency_s": 14.027,
+      "context_chars": 2368,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_07_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_07",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q08",
+      "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+      "answer": "Требования к сбору и хранению журналов событий безопасности включают следующее:\n\n* События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S1].\n* Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов [S1].\n* Каждый инцидент должен быть задокументирован: время обнаружения, действия, принятые меры и итоговые выводы [S2].",
+      "latency_s": 25.886,
+      "context_chars": 2368,
+      "retrieved_chunks": [
+        "long_07_c00",
+        "long_05_c00",
+        "long_01_c00",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_07",
+        "long_05",
+        "long_01",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_07"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q09",
+      "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+      "answer": "Признаками фишингового письма являются:\n* несовпадение адреса отправителя; [S1]\n* срочность; [S1]\n* просьба перейти по ссылке и ввести пароль. [S1]\n\nПри подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам. [S1]",
+      "latency_s": 15.935,
+      "context_chars": 2440,
+      "retrieved_chunks": [
+        "long_08_c00",
+        "long_01_c00",
+        "long_04_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_08",
+        "long_01",
+        "long_04",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q10",
+      "question": "Где хранить секреты и API-ключи приложения?",
+      "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде [S1].",
+      "latency_s": 16.736,
+      "context_chars": 2316,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_07_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_07",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q11",
+      "question": "Что такое модель OSI и какие уровни она включает?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 12.625,
+      "context_chars": 2327,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_04_c00",
+        "long_07_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_04",
+        "long_07"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q12",
+      "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 15.911,
+      "context_chars": 2453,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_03_c00",
+        "long_05_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_03",
+        "long_05",
+        "long_01"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q13",
+      "question": "Что такое архитектура Zero Trust?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 12.073,
+      "context_chars": 2404,
+      "retrieved_chunks": [
+        "long_07_c00",
+        "long_02_c00",
+        "long_03_c00",
+        "long_04_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_07",
+        "long_02",
+        "long_03",
+        "long_04"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q14",
+      "question": "Как работает протокол OAuth 2.0?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 13.228,
+      "context_chars": 2478,
+      "retrieved_chunks": [
+        "long_03_c00",
+        "long_04_c00",
+        "long_06_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_04",
+        "long_06",
+        "long_01"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q15",
+      "question": "Что такое квантовое шифрование и постквантовая криптография?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 11.441,
+      "context_chars": 2316,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_02_c00",
+        "long_07_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_02",
+        "long_07",
+        "long_05"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q16",
+      "question": "Какие требования предъявляются к сложности паролей?",
+      "answer": "Пароли должны соответствовать политике сложности: они должны содержать не менее 12 символов [S1], [S2], буквы разных регистров, цифры и специальные символы [S1].",
+      "latency_s": 16.485,
+      "context_chars": 2055,
+      "retrieved_chunks": [
+        "long_01_c01",
+        "long_01_c00",
+        "long_03_c00",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_03",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          2,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q17",
+      "question": "Что делать с учётными записями уволенных сотрудников?",
+      "answer": "Учётные записи уволенных сотрудников должны быть деактивированы в течение одного рабочего дня после увольнения [S1].",
+      "latency_s": 9.148,
+      "context_chars": 2083,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_01_c01",
+        "long_03_c00",
+        "long_04_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_03",
+        "long_04"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q18",
+      "question": "Какие правила действуют для удалённого доступа сотрудников?",
+      "answer": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией [S1].",
+      "latency_s": 11.386,
+      "context_chars": 2083,
+      "retrieved_chunks": [
+        "long_04_c00",
+        "long_01_c00",
+        "long_01_c01",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_01",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q19",
+      "question": "Что такое схема резервного копирования 3-2-1?",
+      "answer": "Схема резервного копирования 3-2-1 подразумевает наличие трех копий данных, использование двух разных носителей и хранение одной копии вне офиса [S1].",
+      "latency_s": 10.928,
+      "context_chars": 2385,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_05_c00",
+        "long_07_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_05",
+        "long_07",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q20",
+      "question": "Как проверять подозрительные ссылки в письмах?",
+      "answer": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL [S1].",
+      "latency_s": 10.703,
+      "context_chars": 2330,
+      "retrieved_chunks": [
+        "long_08_c00",
+        "long_01_c00",
+        "long_07_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_08",
+        "long_01",
+        "long_07",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    }
+  ],
+  "dense_300_100_k4": [
+    {
+      "qid": "Q01",
+      "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+      "answer": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1]. Если пользователь сообщил о краже пароля, необходимо заблокировать учётную запись до выяснения обстоятельств и инициировать процедуру сброса пароля [S1]. После сброса пароля следует проверить журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S2].",
+      "latency_s": 18.863,
+      "context_chars": 1242,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_01_c01",
+        "long_02_c02",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_02",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q02",
+      "question": "Как часто и каким образом следует проверять резервные копии?",
+      "answer": "Резервные копии критичных систем необходимо проверять путем восстановления на тестовой площадке [S1]. Проверка должна выполняться не реже одного раза в квартал, а её результаты следует фиксировать в журнале [S1].",
+      "latency_s": 13.452,
+      "context_chars": 1394,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_02_c01",
+        "long_07_c00",
+        "long_07_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_07"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q03",
+      "question": "Какие требования предъявляются к аутентификации администраторов?",
+      "answer": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи [S2]. Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером [S1].",
+      "latency_s": 15.965,
+      "context_chars": 1073,
+      "retrieved_chunks": [
+        "long_03_c00",
+        "long_02_c02",
+        "long_06_c02",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_02",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_02",
+        "long_03"
+      ],
+      "evaluation": {
+        "citations": [
+          2,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q04",
+      "question": "Какие правила должны применяться к межсетевому экрану?",
+      "answer": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S1]. Правила firewall подлежат пересмотру при изменении архитектуры системы, а устаревшие правила следует удалять [S3].",
+      "latency_s": 15.629,
+      "context_chars": 1288,
+      "retrieved_chunks": [
+        "long_03_c02",
+        "long_03_c01",
+        "long_04_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_04"
+      ],
+      "expected_long_ids": [
+        "long_03",
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          3
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q05",
+      "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+      "answer": "Процесс реагирования на инцидент включает следующие этапы:\n\n* **Начало реагирования:** процесс начинается с классификации события и назначения ответственного аналитика [S1, S3].\n* **Действия при обнаружении:** необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики [S1, S3].\n* **Документирование:** каждый инцидент должен быть задокументирован (время обнаружения, действия, принятые меры и итоговые выводы) [S2].\n* **Эскалация:** инцидент эскалируется на уровень руководства при риске утечки данных [S2].\n* **Завершение и анализ:** после устранения инцидента проводится разбор причин и обновляются регламенты, чтобы предотвратить повторение [S2].",
+      "latency_s": 27.248,
+      "context_chars": 1253,
+      "retrieved_chunks": [
+        "long_04_c01",
+        "long_05_c00",
+        "long_04_c02",
+        "long_07_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_05",
+        "long_07"
+      ],
+      "expected_long_ids": [
+        "long_04",
+        "long_05"
+      ],
+      "evaluation": {
+        "citations": [
+          2,
+          2,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q06",
+      "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+      "answer": "При передаче данных между внешними системами должно использоваться шифрование TLS версии не ниже 1.2 [S2].",
+      "latency_s": 15.917,
+      "context_chars": 1394,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c01",
+        "long_02_c01",
+        "long_07_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_02",
+        "long_07"
+      ],
+      "expected_long_ids": [
+        "long_05",
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q07",
+      "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+      "answer": "Для защиты веб-приложений от SQL-инъекций необходимо использовать параметризованные запросы и ORM [S1, S2]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S2].",
+      "latency_s": 14.471,
+      "context_chars": 1394,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_06_c01",
+        "long_05_c01",
+        "long_07_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_07"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q08",
+      "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+      "answer": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S1]. Необходимо настроить оповещения о серии неудачных попыток входа, что позволяет быстро заметить brute-force атаку [S1]. Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов [S1, S2]. Также результаты проверки восстановления резервной копии должны фиксироваться в журнале [S4].",
+      "latency_s": 19.775,
+      "context_chars": 1203,
+      "retrieved_chunks": [
+        "long_07_c01",
+        "long_07_c02",
+        "long_02_c01",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_07",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_07"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          4
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q09",
+      "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+      "answer": "Признаками фишингового письма являются:\n* несовпадение адреса отправителя [S1];\n* срочность [S1];\n* просьба перейти по ссылке и ввести пароль [S1].\n\nПри подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам [S1, S2].",
+      "latency_s": 16.469,
+      "context_chars": 1387,
+      "retrieved_chunks": [
+        "long_08_c00",
+        "long_08_c01",
+        "long_01_c01",
+        "long_03_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_08",
+        "long_01",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q10",
+      "question": "Где хранить секреты и API-ключи приложения?",
+      "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде [S3].",
+      "latency_s": 15.144,
+      "context_chars": 1073,
+      "retrieved_chunks": [
+        "long_06_c02",
+        "long_06_c01",
+        "long_06_c00",
+        "long_02_c02"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          3
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q11",
+      "question": "Что такое модель OSI и какие уровни она включает?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 11.024,
+      "context_chars": 1225,
+      "retrieved_chunks": [
+        "long_06_c02",
+        "long_05_c01",
+        "long_04_c01",
+        "long_06_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_04"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q12",
+      "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 14.317,
+      "context_chars": 1242,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_03_c00",
+        "long_02_c02",
+        "long_06_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_03",
+        "long_02"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q13",
+      "question": "Что такое архитектура Zero Trust?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 9.089,
+      "context_chars": 1225,
+      "retrieved_chunks": [
+        "long_07_c01",
+        "long_07_c00",
+        "long_06_c02",
+        "long_02_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_07",
+        "long_06",
+        "long_02"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q14",
+      "question": "Как работает протокол OAuth 2.0?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 13.745,
+      "context_chars": 1076,
+      "retrieved_chunks": [
+        "long_05_c01",
+        "long_04_c01",
+        "long_05_c02",
+        "long_02_c02"
+      ],
+      "retrieved_doc_ids": [
+        "long_05",
+        "long_04",
+        "long_02"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q15",
+      "question": "Что такое квантовое шифрование и постквантовая криптография?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 10.484,
+      "context_chars": 1394,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_02_c01",
+        "long_07_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_02",
+        "long_07"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q16",
+      "question": "Какие требования предъявляются к сложности паролей?",
+      "answer": "Пароли должны соответствовать политике сложности: они должны содержать не менее 12 символов, буквы разных регистров, цифры и специальные символы [S1].",
+      "latency_s": 13.061,
+      "context_chars": 1330,
+      "retrieved_chunks": [
+        "long_01_c02",
+        "long_03_c00",
+        "long_05_c01",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_03",
+        "long_05",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q17",
+      "question": "Что делать с учётными записями уволенных сотрудников?",
+      "answer": "Учётные записи уволенных сотрудников должны быть деактивированы в течение одного рабочего дня после увольнения [S2].",
+      "latency_s": 9.814,
+      "context_chars": 1178,
+      "retrieved_chunks": [
+        "long_01_c01",
+        "long_01_c02",
+        "long_01_c00",
+        "long_02_c02"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q18",
+      "question": "Какие правила действуют для удалённого доступа сотрудников?",
+      "answer": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией [S4].",
+      "latency_s": 14.48,
+      "context_chars": 1330,
+      "retrieved_chunks": [
+        "long_04_c00",
+        "long_01_c01",
+        "long_01_c02",
+        "long_04_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          4
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q19",
+      "question": "Что такое схема резервного копирования 3-2-1?",
+      "answer": "Схема резервного копирования 3-2-1 — это три копии данных, два разных носителя и одна копия вне офиса [S1].",
+      "latency_s": 9.776,
+      "context_chars": 1228,
+      "retrieved_chunks": [
+        "long_02_c01",
+        "long_02_c00",
+        "long_05_c01",
+        "long_05_c02"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q20",
+      "question": "Как проверять подозрительные ссылки в письмах?",
+      "answer": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL [S1].",
+      "latency_s": 10.736,
+      "context_chars": 1387,
+      "retrieved_chunks": [
+        "long_08_c01",
+        "long_08_c00",
+        "long_01_c01",
+        "long_07_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_08",
+        "long_01",
+        "long_07"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    }
+  ],
+  "hybrid_600_100_k4": [
+    {
+      "qid": "Q01",
+      "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+      "answer": "При подозрении на компрометацию учётной записи необходимо:\n* принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1];\n* если пользователь сообщил о краже пароля — заблокировать учётную запись до выяснения обстоятельств и инициировать процедуру сброса пароля [S1];\n* после сброса пароля — проверить журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S1].",
+      "latency_s": 19.012,
+      "context_chars": 2380,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_04_c00",
+        "long_08_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_04",
+        "long_08",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q02",
+      "question": "Как часто и каким образом следует проверять резервные копии?",
+      "answer": "Резервные копии критичных систем необходимо проверять путем восстановления на тестовой площадке [S1]. Проверка восстановления должна выполняться не реже одного раза в квартал, а результаты проверки следует фиксировать в журнале [S1].",
+      "latency_s": 13.991,
+      "context_chars": 2385,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_01_c00",
+        "long_07_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_01",
+        "long_07",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q03",
+      "question": "Какие требования предъявляются к аутентификации администраторов?",
+      "answer": "Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером [S1].",
+      "latency_s": 18.841,
+      "context_chars": 2478,
+      "retrieved_chunks": [
+        "long_03_c00",
+        "long_01_c00",
+        "long_04_c00",
+        "long_06_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_03",
+        "long_01",
+        "long_04",
+        "long_06"
+      ],
+      "expected_long_ids": [
+        "long_02",
+        "long_03"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q04",
+      "question": "Какие правила должны применяться к межсетевому экрану?",
+      "answer": "К межсетевому экрану (firewall) должны применяться следующие правила:\n* Правила подлежат пересмотру при изменении архитектуры системы, а устаревшие правила следует удалять [S1].\n* Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S3].",
+      "latency_s": 14.853,
+      "context_chars": 2412,
+      "retrieved_chunks": [
+        "long_04_c00",
+        "long_06_c00",
+        "long_03_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_06",
+        "long_03",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_03",
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          3
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q05",
+      "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+      "answer": "Процесс реагирования на инцидент включает в себя следующие этапы и действия:\n\n* **Начало реагирования:** процесс начинается с классификации события и назначения ответственного аналитика [S1].\n* **Действия при обнаружении:** при обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики [S1].\n* **Реагирование при компрометации учётной записи:** необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S4]. Если пользователь сообщил о краже пароля, учётная запись блокируется до выяснения обстоятельств и инициируется процедура сброса пароля [S4]. После сброса пароля необходимо проверить журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S4].\n* **Эскалация:** инцидент эскалируется на уровень руководства в случае риска утечки данных или простоя критичных сервисов [S2].\n* **Документирование:** каждый инцидент должен быть задокументирован (время обнаружения, действия, принятые меры и итоговые выводы) [S2].\n* **Завершение и анализ:** после устранения инцидента проводится разбор причин и обновляются регламенты для предотвращения повторных случаев [S2].",
+      "latency_s": 35.121,
+      "context_chars": 2396,
+      "retrieved_chunks": [
+        "long_04_c00",
+        "long_05_c00",
+        "long_07_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_05",
+        "long_07",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_04",
+        "long_05"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q06",
+      "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+      "answer": "При передаче данных между внешними системами должно использоваться шифрование TLS не ниже версии 1.2 [S1].",
+      "latency_s": 21.132,
+      "context_chars": 2366,
+      "retrieved_chunks": [
+        "long_05_c00",
+        "long_06_c00",
+        "long_02_c00",
+        "long_04_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_05",
+        "long_06",
+        "long_02",
+        "long_04"
+      ],
+      "expected_long_ids": [
+        "long_05",
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q07",
+      "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+      "answer": "Для защиты веб-приложений от SQL-инъекций необходимо использовать параметризованные запросы и ORM [S1]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S1].",
+      "latency_s": 13.091,
+      "context_chars": 2341,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_07_c00",
+        "long_04_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_07",
+        "long_04",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q08",
+      "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+      "answer": "Требования к сбору и хранению журналов событий безопасности включают следующее:\n\n*   **Сбор и централизация:** События безопасности должны собираться в централизованной системе логирования (SIEM) с защитой от изменения [S1]. Каждый инцидент должен быть задокументирован: необходимо фиксировать время обнаружения, действия, принятые меры и итоговые выводы [S4]. Также в журнале должны фиксироваться результаты проверки восстановления резервной копии [S3].\n*   **Хранение:** Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов [S1].\n*   **Мониторинг и проверка:** \n    *   Необходимо настроить оповещения о серии неудачных попыток входа для быстрого обнаружения brute-force атак [S1].\n    *   После сброса пароля следует проверять журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S2].",
+      "latency_s": 26.587,
+      "context_chars": 2385,
+      "retrieved_chunks": [
+        "long_07_c00",
+        "long_01_c00",
+        "long_02_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_07",
+        "long_01",
+        "long_02",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_07"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          4,
+          3,
+          1,
+          1,
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q09",
+      "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+      "answer": "Признаками фишингового письма являются:\n* несовпадение адреса отправителя;\n* срочность;\n* просьба перейти по ссылке и ввести пароль [S1].\n\nПри подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам [S1].",
+      "latency_s": 12.867,
+      "context_chars": 2440,
+      "retrieved_chunks": [
+        "long_08_c00",
+        "long_01_c00",
+        "long_04_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_08",
+        "long_01",
+        "long_04",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q10",
+      "question": "Где хранить секреты и API-ключи приложения?",
+      "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования необходимо хранить в специализированном хранилище (KMS, HSM) и не размещать в исходном коде [S1].",
+      "latency_s": 15.025,
+      "context_chars": 2407,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_02_c00",
+        "long_05_c00",
+        "long_01_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_02",
+        "long_05",
+        "long_01"
+      ],
+      "expected_long_ids": [
+        "long_06"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q11",
+      "question": "Что такое модель OSI и какие уровни она включает?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 12.408,
+      "context_chars": 2366,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_04_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_04",
+        "long_02"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q12",
+      "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 12.602,
+      "context_chars": 2412,
+      "retrieved_chunks": [
+        "long_06_c00",
+        "long_05_c00",
+        "long_04_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_06",
+        "long_05",
+        "long_04",
+        "long_03"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q13",
+      "question": "Что такое архитектура Zero Trust?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 10.008,
+      "context_chars": 2445,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_03_c00",
+        "long_01_c00",
+        "long_07_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_03",
+        "long_01",
+        "long_07"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q14",
+      "question": "Как работает протокол OAuth 2.0?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 11.251,
+      "context_chars": 2495,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_03_c00",
+        "long_04_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_03",
+        "long_04",
+        "long_02"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q15",
+      "question": "Что такое квантовое шифрование и постквантовая криптография?",
+      "answer": "В предоставленных источниках недостаточно информации.",
+      "latency_s": 10.432,
+      "context_chars": 2407,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_01_c00",
+        "long_06_c00",
+        "long_05_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_01",
+        "long_06",
+        "long_05"
+      ],
+      "expected_long_ids": [],
+      "evaluation": {
+        "citations": [],
+        "citations_valid": false,
+        "correct_source": false,
+        "refusal": true,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q16",
+      "question": "Какие требования предъявляются к сложности паролей?",
+      "answer": "Пароли должны соответствовать политике сложности:\n* не менее 12 символов [S1];\n* буквы разных регистров [S1];\n* цифры [S1];\n* специальные символы [S1].",
+      "latency_s": 15.721,
+      "context_chars": 2058,
+      "retrieved_chunks": [
+        "long_01_c01",
+        "long_01_c00",
+        "long_05_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_05",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q17",
+      "question": "Что делать с учётными записями уволенных сотрудников?",
+      "answer": "Учётные записи уволенных сотрудников должны быть деактивированы в течение одного рабочего дня после увольнения [S1].",
+      "latency_s": 9.405,
+      "context_chars": 2495,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_04_c00",
+        "long_03_c00",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_04",
+        "long_03",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_01"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q18",
+      "question": "Какие правила действуют для удалённого доступа сотрудников?",
+      "answer": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией [S1].",
+      "latency_s": 10.958,
+      "context_chars": 2440,
+      "retrieved_chunks": [
+        "long_04_c00",
+        "long_01_c00",
+        "long_08_c00",
+        "long_03_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_04",
+        "long_01",
+        "long_08",
+        "long_03"
+      ],
+      "expected_long_ids": [
+        "long_04"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q19",
+      "question": "Что такое схема резервного копирования 3-2-1?",
+      "answer": "Схема резервного копирования 3-2-1 подразумевает наличие трех копий данных, использование двух разных носителей и хранение одной копии вне офиса [S1].",
+      "latency_s": 10.627,
+      "context_chars": 2012,
+      "retrieved_chunks": [
+        "long_02_c00",
+        "long_01_c00",
+        "long_05_c00",
+        "long_01_c01"
+      ],
+      "retrieved_doc_ids": [
+        "long_02",
+        "long_01",
+        "long_05"
+      ],
+      "expected_long_ids": [
+        "long_02"
+      ],
+      "evaluation": {
+        "citations": [
+          1
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    },
+    {
+      "qid": "Q20",
+      "question": "Как проверять подозрительные ссылки в письмах?",
+      "answer": "Для проверки подозрительных ссылок используются песочница или сервис репутации URL [S2].",
+      "latency_s": 10.303,
+      "context_chars": 1971,
+      "retrieved_chunks": [
+        "long_01_c00",
+        "long_08_c00",
+        "long_01_c01",
+        "long_02_c00"
+      ],
+      "retrieved_doc_ids": [
+        "long_01",
+        "long_08",
+        "long_02"
+      ],
+      "expected_long_ids": [
+        "long_08"
+      ],
+      "evaluation": {
+        "citations": [
+          2
+        ],
+        "citations_valid": true,
+        "correct_source": true,
+        "refusal": false,
+        "score": 2
+      }
+    }
+  ]
+}

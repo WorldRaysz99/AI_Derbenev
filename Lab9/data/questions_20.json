@@ -1,0 +1,240 @@
+{
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+      "expected_sources": [
+        "d01",
+        "d02"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_01"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "Как часто и каким образом следует проверять резервные копии?",
+      "expected_sources": [
+        "d06",
+        "d07"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_02"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Какие требования предъявляются к аутентификации администраторов?",
+      "expected_sources": [
+        "d10",
+        "d12"
+      ],
+      "has_answer": true,
+      "type": "paraphrase",
+      "expected_long_ids": [
+        "long_02",
+        "long_03"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Какие правила должны применяться к межсетевому экрану?",
+      "expected_sources": [
+        "d15",
+        "d16"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_03",
+        "long_04"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+      "expected_sources": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "has_answer": true,
+      "type": "paraphrase",
+      "expected_long_ids": [
+        "long_04",
+        "long_05"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+      "expected_sources": [
+        "d24",
+        "d27"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_05",
+        "long_06"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+      "expected_sources": [
+        "d28",
+        "d29"
+      ],
+      "has_answer": true,
+      "type": "multi_source",
+      "expected_long_ids": [
+        "long_06"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+      "expected_sources": [
+        "d33",
+        "d34",
+        "d35"
+      ],
+      "has_answer": true,
+      "type": "multi_source",
+      "expected_long_ids": [
+        "long_07"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+      "expected_sources": [
+        "d37",
+        "d38",
+        "d39"
+      ],
+      "has_answer": true,
+      "type": "multi_source",
+      "expected_long_ids": [
+        "long_08"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Где хранить секреты и API-ключи приложения?",
+      "expected_sources": [
+        "d30"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_06"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "Что такое модель OSI и какие уровни она включает?",
+      "expected_sources": [],
+      "has_answer": false,
+      "type": "off_topic",
+      "expected_long_ids": []
+    },
+    {
+      "id": "Q12",
+      "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+      "expected_sources": [],
+      "has_answer": false,
+      "type": "off_topic",
+      "expected_long_ids": []
+    },
+    {
+      "id": "Q13",
+      "question": "Что такое архитектура Zero Trust?",
+      "expected_sources": [],
+      "has_answer": false,
+      "type": "off_topic",
+      "expected_long_ids": []
+    },
+    {
+      "id": "Q14",
+      "question": "Как работает протокол OAuth 2.0?",
+      "expected_sources": [],
+      "has_answer": false,
+      "type": "off_topic",
+      "expected_long_ids": []
+    },
+    {
+      "id": "Q15",
+      "question": "Что такое квантовое шифрование и постквантовая криптография?",
+      "expected_sources": [],
+      "has_answer": false,
+      "type": "off_topic",
+      "expected_long_ids": []
+    },
+    {
+      "id": "Q16",
+      "question": "Какие требования предъявляются к сложности паролей?",
+      "expected_sources": [
+        "d05"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_01"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "Что делать с учётными записями уволенных сотрудников?",
+      "expected_sources": [
+        "d04"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_01"
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Какие правила действуют для удалённого доступа сотрудников?",
+      "expected_sources": [
+        "d18"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_04"
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "Что такое схема резервного копирования 3-2-1?",
+      "expected_sources": [
+        "d09"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_02"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "Как проверять подозрительные ссылки в письмах?",
+      "expected_sources": [
+        "d40"
+      ],
+      "has_answer": true,
+      "type": "direct",
+      "expected_long_ids": [
+        "long_08"
+      ]
+    }
+  ]
+}
