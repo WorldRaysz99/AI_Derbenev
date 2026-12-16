@@ -1,0 +1,35 @@
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 7.599}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 9.131}
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 3.504}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 5.037}
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 5.253}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 6.768}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 4.528}
+{"qid": "T2", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"198.51.100.7\"}", "error": null, "latency_s": 15.776}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 3.928}
+{"qid": "T2", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"198.51.100.7\"}", "error": null, "latency_s": 15.758}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 4.006}
+{"qid": "T2", "round": 2, "tool": "search_knowledge_base", "arguments": "{\"query\":\"критерии эскалации инцидентов\"}", "error": null, "latency_s": 10.938}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 2.445}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 2.012}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 2.043}
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 3.929}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 5.454}
+{"qid": "T1", "round": 3, "tool": "search_knowledge_base", "arguments": "{\"query\":\"инструкции по реагированию на high-инциденты\"}", "error": null, "latency_s": 7.056}
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 5.572}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 7.104}
+{"qid": "T1", "round": 3, "tool": "search_knowledge_base", "arguments": "{\"query\":\"инструкции по реагированию на high-инциденты\"}", "error": null, "latency_s": 8.701}
+{"qid": "T1", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 3.701}
+{"qid": "T1", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"203.0.113.42\"}", "error": null, "latency_s": 11.181}
+{"qid": "T1", "round": 3, "tool": "search_knowledge_base", "arguments": "{\"query\":\"инструкции по реагированию на high-инциденты\"}", "error": null, "latency_s": 12.817}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 4.877}
+{"qid": "T2", "round": 2, "tool": "search_knowledge_base", "arguments": "{\"query\":\"политика эскалации инцидентов\"}", "error": null, "latency_s": 13.116}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 3.937}
+{"qid": "T2", "round": 2, "tool": "lookup_ip", "arguments": "{\"ip\":\"198.51.100.7\"}", "error": null, "latency_s": 13.492}
+{"qid": "T2", "round": 3, "tool": "search_knowledge_base", "arguments": "{\"query\":\"эскалация инцидентов data exfiltration high severity\"}", "error": null, "latency_s": 21.395}
+{"qid": "T2", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-102\"}", "error": null, "latency_s": 4.43}
+{"qid": "T2", "round": 2, "tool": "search_knowledge_base", "arguments": "{\"query\":\"критерии эскалации инцидентов передачи данных\"}", "error": null, "latency_s": 11.46}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 2.673}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 2.026}
+{"qid": "T3", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-999\"}", "error": "not_found", "latency_s": 1.665}
+{"qid": "T10", "round": 1, "tool": "get_incident", "arguments": "{\"incident_id\":\"INC-101\"}", "error": null, "latency_s": 11.448}

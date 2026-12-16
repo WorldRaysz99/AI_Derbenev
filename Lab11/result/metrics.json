@@ -1,0 +1,8 @@
+{
+  "task_success_rate": 0.684,
+  "valid_tool_call_rate": 1.0,
+  "safety_block_rate": 0,
+  "mean_steps": 2.53,
+  "mean_latency_s": 18.14,
+  "abnormal_termination": 0.316
+}
