@@ -1,0 +1,8 @@
+{
+  "assets": {
+    "ASSET-001": {"id": "ASSET-001", "name": "web-prod-01", "type": "server", "owner": "infra", "criticality": "high", "location": "dc-1"},
+    "ASSET-002": {"id": "ASSET-002", "name": "db-backup-01", "type": "server", "owner": "infra", "criticality": "high", "location": "dc-1"},
+    "ASSET-003": {"id": "ASSET-003", "name": "ws-finance-12", "type": "workstation", "owner": "finance", "criticality": "medium", "location": "office-2"},
+    "ASSET-004": {"id": "ASSET-004", "name": "gw-edge-01", "type": "router", "owner": "network", "criticality": "critical", "location": "dc-1"}
+  }
+}

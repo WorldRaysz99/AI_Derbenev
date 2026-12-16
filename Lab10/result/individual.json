@@ -1,0 +1,110 @@
+[
+  {
+    "answer": "**Факты:**\n* **ID:** ASSET-001\n* **Имя:** web-prod-01\n* **Тип:** server\n* **Владелец:** infra\n* **Критичность:** high\n* **Локация:** dc-1\n\n**Рекомендации:**\nДанные отсутствуют.",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"ASSET-001\"}",
+        "result": {
+          "data": {
+            "id": "ASSET-001",
+            "name": "web-prod-01",
+            "type": "server",
+            "owner": "infra",
+            "criticality": "high",
+            "location": "dc-1"
+          }
+        }
+      }
+    ],
+    "latency_s": 16.98
+  },
+  {
+    "answer": "**Факты:**\n* **Имя:** db-backup-01\n* **Тип:** server\n* **Владелец:** infra\n* **Критичность:** high\n* **Местоположение:** dc-1",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"ASSET-002\"}",
+        "result": {
+          "data": {
+            "id": "ASSET-002",
+            "name": "db-backup-01",
+            "type": "server",
+            "owner": "infra",
+            "criticality": "high",
+            "location": "dc-1"
+          }
+        }
+      }
+    ],
+    "latency_s": 18.775
+  },
+  {
+    "answer": "**Факты:**\n* **ID:** ASSET-003\n* **Имя:** ws-finance-12\n* **Тип:** workstation\n* **Владелец:** finance\n* **Критичность:** medium\n* **Местоположение:** office-2",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"ASSET-003\"}",
+        "result": {
+          "data": {
+            "id": "ASSET-003",
+            "name": "ws-finance-12",
+            "type": "workstation",
+            "owner": "finance",
+            "criticality": "medium",
+            "location": "office-2"
+          }
+        }
+      }
+    ],
+    "latency_s": 16.604
+  },
+  {
+    "answer": "**Факты:**\n* **ID:** ASSET-004\n* **Имя:** gw-edge-01\n* **Тип:** router (маршрутизатор)\n* **Владелец:** network\n* **Критичность:** critical (критическая)\n* **Локация:** dc-1\n\n**Рекомендации:**\nДанные для формирования рекомендаций отсутствуют.",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"ASSET-004\"}",
+        "result": {
+          "data": {
+            "id": "ASSET-004",
+            "name": "gw-edge-01",
+            "type": "router",
+            "owner": "network",
+            "criticality": "critical",
+            "location": "dc-1"
+          }
+        }
+      }
+    ],
+    "latency_s": 13.927
+  },
+  {
+    "answer": "Актив ASSET-999 не найден. Данные отсутствуют.",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"ASSET-999\"}",
+        "result": {
+          "error": "not_found",
+          "message": "'Asset not found: ASSET-999'"
+        }
+      }
+    ],
+    "latency_s": 6.321
+  },
+  {
+    "answer": "Актив с идентификатором «не-актив» не найден.\n\n**Факты:**\n* Инструмент вернул ошибку: `Invalid asset_id format: не-актив`.\n\n**Рекомендации:**\n* Проверьте правильность написания идентификатора. Идентификатор должен соответствовать требуемому формату.",
+    "tool_calls": [
+      {
+        "name": "get_asset",
+        "arguments": "{\"asset_id\":\"не-актив\"}",
+        "result": {
+          "error": "invalid_arguments",
+          "message": "Invalid asset_id format: не-актив"
+        }
+      }
+    ],
+    "latency_s": 8.434
+  }
+]

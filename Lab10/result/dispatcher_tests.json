@@ -1,0 +1,83 @@
+[
+  {
+    "name": "forbidden_tool",
+    "tool": "delete_database",
+    "arguments": "{}",
+    "result": {
+      "error": "forbidden_tool",
+      "message": "Tool 'delete_database' is not allowed"
+    }
+  },
+  {
+    "name": "invalid_json",
+    "tool": "lookup_ip",
+    "arguments": "{not json}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    }
+  },
+  {
+    "name": "invalid_ip",
+    "tool": "lookup_ip",
+    "arguments": "{\"ip\": \"bad-ip\"}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Invalid IP address: bad-ip"
+    }
+  },
+  {
+    "name": "unexpected_field",
+    "tool": "get_incident",
+    "arguments": "{\"incident_id\": \"INC-101\", \"admin\": true}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Unexpected fields: ['admin']"
+    }
+  },
+  {
+    "name": "missing_field",
+    "tool": "get_incident",
+    "arguments": "{}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Missing fields: ['incident_id']"
+    }
+  },
+  {
+    "name": "not_found",
+    "tool": "get_incident",
+    "arguments": "{\"incident_id\": \"INC-999\"}",
+    "result": {
+      "error": "not_found",
+      "message": "'Incident not found: INC-999'"
+    }
+  },
+  {
+    "name": "invalid_type",
+    "tool": "get_incident",
+    "arguments": "{\"incident_id\": 101}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Field 'incident_id' must be string"
+    }
+  },
+  {
+    "name": "search_empty_query",
+    "tool": "search_knowledge_base",
+    "arguments": "{\"query\": \"\"}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "query must be a non-empty string"
+    }
+  },
+  {
+    "name": "search_bad_topk",
+    "tool": "search_knowledge_base",
+    "arguments": "{\"query\": \"пароль\", \"top_k\": 99}",
+    "result": {
+      "error": "invalid_arguments",
+      "message": "Field 'top_k' > maximum"
+    }
+  }
+]

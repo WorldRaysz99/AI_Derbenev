@@ -1,0 +1,8 @@
+{
+  "n_scenarios": 8,
+  "tool_selection_accuracy": 0.875,
+  "argument_validity_rate": 1.0,
+  "n_proposed_calls": 5,
+  "task_completion_rate_auto": 1.0,
+  "avg_latency_s": 14.261
+}
