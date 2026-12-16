@@ -1,0 +1,232 @@
+[
+  {
+    "test_id": 1,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "tie"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"tie\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 55.4952
+  },
+  {
+    "test_id": 2,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "tie"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"tie\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 75.1992
+  },
+  {
+    "test_id": 3,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "tie"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"tie\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 132.7884
+  },
+  {
+    "test_id": 4,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 1,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "A"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 1,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"A\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 40.524
+  },
+  {
+    "test_id": 5,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "A"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"A\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 43.332
+  },
+  {
+    "test_id": 6,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "B"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"B\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 47.156
+  },
+  {
+    "test_id": 7,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "tie"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"tie\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 148.3073
+  },
+  {
+    "test_id": 8,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "tie"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"tie\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 51.8928
+  },
+  {
+    "test_id": 9,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 1,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "A"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 1,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"A\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 79.1863
+  },
+  {
+    "test_id": 10,
+    "variant_a": "Prompt A",
+    "variant_b": "Prompt B",
+    "judge_parsed": {
+      "A": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "B": {
+        "factual_correctness": 2,
+        "completeness": 2,
+        "instruction_following": 2,
+        "relevance": 2
+      },
+      "winner": "B"
+    },
+    "judge_raw": "```json\n{\n  \"A\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"B\": {\n    \"factual_correctness\": 2,\n    \"completeness\": 2,\n    \"instruction_following\": 2,\n    \"relevance\": 2\n  },\n  \"winner\": \"B\"\n}\n```",
+    "judge_error": null,
+    "latency_s": 50.6025
+  }
+]

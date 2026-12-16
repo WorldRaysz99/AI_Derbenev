@@ -1,0 +1,2 @@
+Классифицируй событие как "normal" или "suspicious".
+Верни JSON: {"label": "normal" | "suspicious", "confidence": 0.0, "reason": "кратко"}

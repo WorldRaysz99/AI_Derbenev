@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "Prompt A",
+    "n_total": 30,
+    "n_valid": 30,
+    "format_compliance_pct": 100.0,
+    "mean_latency_s": 13.512,
+    "median_latency_s": 13.7595,
+    "p95_latency_s": 17.0142,
+    "input_tokens": 3614,
+    "output_tokens": 12492,
+    "errors": 0,
+    "accuracy": 0.9667,
+    "precision": 1.0,
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "confusion_matrix": [
+      [
+        15,
+        0
+      ],
+      [
+        1,
+        14
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "normal",
+      "suspicious"
+    ]
+  },
+  {
+    "variant": "Prompt B",
+    "n_total": 30,
+    "n_valid": 30,
+    "format_compliance_pct": 100.0,
+    "mean_latency_s": 13.9233,
+    "median_latency_s": 13.7193,
+    "p95_latency_s": 18.4966,
+    "input_tokens": 11594,
+    "output_tokens": 12802,
+    "errors": 0,
+    "accuracy": 0.9667,
+    "precision": 1.0,
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "confusion_matrix": [
+      [
+        15,
+        0
+      ],
+      [
+        1,
+        14
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "normal",
+      "suspicious"
+    ]
+  }
+]

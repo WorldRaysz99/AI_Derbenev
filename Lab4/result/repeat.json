@@ -1,0 +1,426 @@
+{
+  "runs": [
+    {
+      "variant": "Prompt A",
+      "id": 21,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 12.5542,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 21,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 11.673,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 21,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 11.8747,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 22,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 15.5547,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 22,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 14.5925,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 22,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.98,
+      "latency_s": 14.7277,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 23,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 13.3608,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 23,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 13.8447,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 23,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.98,
+      "latency_s": 11.9775,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 24,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 9.3077,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 24,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 12.552,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 24,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 12.2952,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 25,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 9.7849,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 25,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 9.6767,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt A",
+      "id": 25,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 9.6159,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 21,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 12.7396,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 21,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 10.9924,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 21,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 10.4479,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 22,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 16.2618,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 22,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.98,
+      "latency_s": 15.7211,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 22,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 15.5141,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 23,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 13.9325,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 23,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 14.0336,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 23,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 17.2083,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 24,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 14.3145,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 24,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 13.689,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 24,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 14.1106,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 25,
+      "run": 1,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 0.95,
+      "latency_s": 12.0493,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 25,
+      "run": 2,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 8.8582,
+      "format_ok": true,
+      "error": null
+    },
+    {
+      "variant": "Prompt B",
+      "id": 25,
+      "run": 3,
+      "expected_label": "normal",
+      "predicted_label": "normal",
+      "confidence": 1.0,
+      "latency_s": 10.268,
+      "format_ok": true,
+      "error": null
+    }
+  ],
+  "stability": {
+    "Prompt A|21": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt A|22": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt A|23": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt A|24": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt A|25": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt B|21": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt B|22": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt B|23": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt B|24": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    },
+    "Prompt B|25": {
+      "runs": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "stable": true,
+      "unique_classes": 1
+    }
+  }
+}
