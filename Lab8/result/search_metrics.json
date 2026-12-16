@@ -1,0 +1,23 @@
+{
+  "search_metrics": [
+    {
+      "k": 2,
+      "recall@k": 0.8667,
+      "mrr": 1.0,
+      "n_with_answer": 10
+    },
+    {
+      "k": 4,
+      "recall@k": 0.9333,
+      "mrr": 1.0,
+      "n_with_answer": 10
+    },
+    {
+      "k": 8,
+      "recall@k": 0.9667,
+      "mrr": 1.0,
+      "n_with_answer": 10
+    }
+  ],
+  "timestamp": "2026-12-17T04:14:53.381513"
+}

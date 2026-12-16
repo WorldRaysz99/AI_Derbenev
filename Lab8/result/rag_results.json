@@ -1,0 +1,3036 @@
+[
+  {
+    "qid": "Q01",
+    "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+    "k": 2,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d01",
+      "d02"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.9060580134391785,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d02",
+        "chunk_id": "d02",
+        "source": "corpus/accounts/d02",
+        "category": "accounts",
+        "score": 0.8690211772918701,
+        "text": "Если пользователь сообщил о краже пароля, заблокируйте учётную запись до выяснения обстоятельств и инициируйте процедуру сброса пароля."
+      }
+    ],
+    "context_chars": 354,
+    "answer": "При подозрении на компротацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1].",
+    "latency_s": 18.643,
+    "evaluation": {
+      "citations": [
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q02",
+    "question": "Как часто и каким образом следует проверять резервные копии?",
+    "k": 2,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d06",
+      "d07"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d07",
+        "chunk_id": "d07",
+        "source": "corpus/backup/d07",
+        "category": "backup",
+        "score": 0.8843615055084229,
+        "text": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал с фиксацией результатов в журнале."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d06",
+        "chunk_id": "d06",
+        "source": "corpus/backup/d06",
+        "category": "backup",
+        "score": 0.8719889521598816,
+        "text": "Резервные копии критичных систем должны периодически проверяться восстановлением на тестовой площадке."
+      }
+    ],
+    "context_chars": 294,
+    "answer": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал [S1], при этом результаты проверки необходимо фиксировать в журнале [S1]. Резервные копии критичных систем должны периодически проверяться путем восстановления на тестовой площадке [S2].",
+    "latency_s": 14.849,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q03",
+    "question": "Какие требования предъявляются к аутентификации администраторов?",
+    "k": 2,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d10",
+      "d12"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8728286027908325,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d12",
+        "chunk_id": "d12",
+        "source": "corpus/access/d12",
+        "category": "access",
+        "score": 0.8175355195999146,
+        "text": "Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером."
+      }
+    ],
+    "context_chars": 318,
+    "answer": "Для административного доступа следует применять многофакторную аутентификацию [S1] и отдельные привилегированные учётные записи [S1]. Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером [S2].",
+    "latency_s": 12.367,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q04",
+    "question": "Какие правила должны применяться к межсетевому экрану?",
+    "k": 2,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d15",
+      "d16"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d15",
+        "chunk_id": "d15",
+        "source": "corpus/network/d15",
+        "category": "network",
+        "score": 0.8408337831497192,
+        "text": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.8097114562988281,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      }
+    ],
+    "context_chars": 286,
+    "answer": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S1]. При изменении архитектуры системы правила firewall подлежат пересмотру, а устаревшие правила следует удалять [S2].",
+    "latency_s": 12.344,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q05",
+    "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+    "k": 2,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d19",
+        "chunk_id": "d19",
+        "source": "corpus/incidents/d19",
+        "category": "incidents",
+        "score": 0.8704807162284851,
+        "text": "Реагирование на инцидент начинается с классификации события и назначения ответственного аналитика."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.8386861085891724,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      }
+    ],
+    "context_chars": 290,
+    "answer": "Реагирование на инцидент начинается с классификации события и назначения ответственного аналитика [S1]. Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов [S2].",
+    "latency_s": 13.471,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q06",
+    "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+    "k": 2,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d24",
+      "d27"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8576405048370361,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.8457478284835815,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      }
+    ],
+    "context_chars": 264,
+    "answer": "При передаче данных между внешними системами должно использоваться шифрование TLS версии не ниже 1.2 [S2]. Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается [S1].",
+    "latency_s": 20.764,
+    "evaluation": {
+      "citations": [
+        2,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q07",
+    "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+    "k": 2,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d28",
+      "d29"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.9033316373825073,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d29",
+        "chunk_id": "d29",
+        "source": "corpus/devsec/d29",
+        "category": "devsec",
+        "score": 0.8421427011489868,
+        "text": "Для предотвращения XSS весь пользовательский ввод должен экранироваться при выводе и валидироваться на входе."
+      }
+    ],
+    "context_chars": 278,
+    "answer": "Для защиты веб-приложения от SQL-инъекций необходимо использовать параметризованные запросы и ORM [S1]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S2].",
+    "latency_s": 13.598,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q08",
+    "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+    "k": 2,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d33",
+      "d34",
+      "d35"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d35",
+        "chunk_id": "d35",
+        "source": "corpus/monitoring/d35",
+        "category": "monitoring",
+        "score": 0.867028534412384,
+        "text": "Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8299434185028076,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      }
+    ],
+    "context_chars": 281,
+    "answer": "Требования к сбору и хранению журналов событий безопасности включают:\n\n* События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S2].\n* Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов [S1].",
+    "latency_s": 15.068,
+    "evaluation": {
+      "citations": [
+        2,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q09",
+    "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+    "k": 2,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d37",
+      "d38",
+      "d39"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d37",
+        "chunk_id": "d37",
+        "source": "corpus/phishing/d37",
+        "category": "phishing",
+        "score": 0.8759950399398804,
+        "text": "Признаки фишингового письма: несовпадение адреса отправителя, срочность, просьба перейти по ссылке и ввести пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d38",
+        "chunk_id": "d38",
+        "source": "corpus/phishing/d38",
+        "category": "phishing",
+        "score": 0.8661148548126221,
+        "text": "При подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам."
+      }
+    ],
+    "context_chars": 293,
+    "answer": "Признаками фишингового письма являются несовпадение адреса отправителя, срочность, а также просьба перейти по ссылке и ввести пароль [S1]. При подозрении на фишинг сотрудник должен не переходить по ссылкам и переслать письмо в службу ИБ [S2].",
+    "latency_s": 15.462,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q10",
+    "question": "Где хранить секреты и API-ключи приложения?",
+    "k": 2,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d30"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8912436962127686,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8334773778915405,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      }
+    ],
+    "context_chars": 314,
+    "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования необходимо хранить в специализированном хранилище (KMS, HSM) и не размещать в исходном коде [S2].",
+    "latency_s": 13.469,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q11",
+    "question": "Что такое модель OSI и какие уровни она включает?",
+    "k": 2,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7896768450737,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.782568097114563,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      }
+    ],
+    "context_chars": 318,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 8.991,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q12",
+    "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+    "k": 2,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.8264503479003906,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8249722719192505,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      }
+    ],
+    "context_chars": 292,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 9.207,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q13",
+    "question": "Что такое архитектура Zero Trust?",
+    "k": 2,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7815337181091309,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.780010461807251,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      }
+    ],
+    "context_chars": 313,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 9.182,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q14",
+    "question": "Как работает протокол OAuth 2.0?",
+    "k": 2,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d18",
+        "chunk_id": "d18",
+        "source": "corpus/network/d18",
+        "category": "network",
+        "score": 0.8191099762916565,
+        "text": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8012387752532959,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      }
+    ],
+    "context_chars": 278,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 10.589,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q15",
+    "question": "Что такое квантовое шифрование и постквантовая криптография?",
+    "k": 2,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8004668951034546,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.7844753265380859,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      }
+    ],
+    "context_chars": 292,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 12.582,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q01",
+    "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+    "k": 4,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d01",
+      "d02"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.9060580134391785,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d02",
+        "chunk_id": "d02",
+        "source": "corpus/accounts/d02",
+        "category": "accounts",
+        "score": 0.8690211772918701,
+        "text": "Если пользователь сообщил о краже пароля, заблокируйте учётную запись до выяснения обстоятельств и инициируйте процедуру сброса пароля."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8357928991317749,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d17",
+        "chunk_id": "d17",
+        "source": "corpus/network/d17",
+        "category": "network",
+        "score": 0.8321163654327393,
+        "text": "Сегментация сети снижает ущерб от компрометации: рабочая станция пользователя не должна иметь прямой доступ к серверам баз данных."
+      }
+    ],
+    "context_chars": 686,
+    "answer": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1].",
+    "latency_s": 20.099,
+    "evaluation": {
+      "citations": [
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q02",
+    "question": "Как часто и каким образом следует проверять резервные копии?",
+    "k": 4,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d06",
+      "d07"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d07",
+        "chunk_id": "d07",
+        "source": "corpus/backup/d07",
+        "category": "backup",
+        "score": 0.8843615055084229,
+        "text": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал с фиксацией результатов в журнале."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d06",
+        "chunk_id": "d06",
+        "source": "corpus/backup/d06",
+        "category": "backup",
+        "score": 0.8719889521598816,
+        "text": "Резервные копии критичных систем должны периодически проверяться восстановлением на тестовой площадке."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d09",
+        "chunk_id": "d09",
+        "source": "corpus/backup/d09",
+        "category": "backup",
+        "score": 0.8633623123168945,
+        "text": "Схема резервного копирования 3-2-1: три копии данных, два разных носителя, одна копия вне офиса."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8567460179328918,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      }
+    ],
+    "context_chars": 575,
+    "answer": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал [S1], при этом результаты проверки необходимо фиксировать в журнале [S1]. Для критичных систем резервные копии должны периодически проверяться путем восстановления на тестовой площадке [S2].",
+    "latency_s": 19.886,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q03",
+    "question": "Какие требования предъявляются к аутентификации администраторов?",
+    "k": 4,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d10",
+      "d12"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8728286027908325,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d12",
+        "chunk_id": "d12",
+        "source": "corpus/access/d12",
+        "category": "access",
+        "score": 0.8175355195999146,
+        "text": "Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.8172413110733032,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8170995712280273,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      }
+    ],
+    "context_chars": 666,
+    "answer": "Для административного доступа следует применять многофакторную аутентификацию [S1]. Также необходимо использовать отдельные привилегированные учётные записи [S1], которые не должны использоваться для повседневной работы с почтой и браузером [S2].",
+    "latency_s": 13.154,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q04",
+    "question": "Какие правила должны применяться к межсетевому экрану?",
+    "k": 4,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d15",
+      "d16"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d15",
+        "chunk_id": "d15",
+        "source": "corpus/network/d15",
+        "category": "network",
+        "score": 0.8408337831497192,
+        "text": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.8097114562988281,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d20",
+        "chunk_id": "d20",
+        "source": "corpus/incidents/d20",
+        "category": "incidents",
+        "score": 0.8055412769317627,
+        "text": "При обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d17",
+        "chunk_id": "d17",
+        "source": "corpus/network/d17",
+        "category": "network",
+        "score": 0.800452709197998,
+        "text": "Сегментация сети снижает ущерб от компрометации: рабочая станция пользователя не должна иметь прямой доступ к серверам баз данных."
+      }
+    ],
+    "context_chars": 620,
+    "answer": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S1]. Также правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять [S2].",
+    "latency_s": 16.189,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q05",
+    "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+    "k": 4,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d19",
+        "chunk_id": "d19",
+        "source": "corpus/incidents/d19",
+        "category": "incidents",
+        "score": 0.8704807162284851,
+        "text": "Реагирование на инцидент начинается с классификации события и назначения ответственного аналитика."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.8386861085891724,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8267190456390381,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d21",
+        "chunk_id": "d21",
+        "source": "corpus/incidents/d21",
+        "category": "incidents",
+        "score": 0.8233228325843811,
+        "text": "Каждый инцидент должен быть задокументирован: время обнаружения, действия, принятые меры и итоговые выводы."
+      }
+    ],
+    "context_chars": 590,
+    "answer": "Процесс реагирования на инцидент включает в себя следующие этапы и требования:\n\n*   Реагирование начинается с классификации события и назначения ответственного аналитика [S1].\n*   При возникновении риска утечки данных или простоя критичных сервисов выполняется эскалация инцидента на уровень руководства [S2].\n*   Каждый инцидент подлежит документированию, в том числе: времени обнаружения, совершенных действий, принятых мер и итоговых выводов [S4].",
+    "latency_s": 17.287,
+    "evaluation": {
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q06",
+    "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+    "k": 4,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d24",
+      "d27"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8576405048370361,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.8457478284835815,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8404929041862488,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8160278797149658,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      }
+    ],
+    "context_chars": 558,
+    "answer": "При передаче данных между внешними системами необходимо использовать шифрование TLS не ниже версии 1.2 [S2]. Использование устаревших алгоритмов (MD5, SHA-1, DES) не допускается [S1].",
+    "latency_s": 17.851,
+    "evaluation": {
+      "citations": [
+        2,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q07",
+    "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+    "k": 4,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d28",
+      "d29"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.9033316373825073,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d29",
+        "chunk_id": "d29",
+        "source": "corpus/devsec/d29",
+        "category": "devsec",
+        "score": 0.8421427011489868,
+        "text": "Для предотвращения XSS весь пользовательский ввод должен экранироваться при выводе и валидироваться на входе."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8331804275512695,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8308860063552856,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      }
+    ],
+    "context_chars": 528,
+    "answer": "Для защиты от SQL-инъекций веб-приложения должны использовать параметризованные запросы и ORM [S1]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S2].",
+    "latency_s": 13.695,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q08",
+    "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+    "k": 4,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d33",
+      "d34",
+      "d35"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d35",
+        "chunk_id": "d35",
+        "source": "corpus/monitoring/d35",
+        "category": "monitoring",
+        "score": 0.867028534412384,
+        "text": "Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8299434185028076,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8148218989372253,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d21",
+        "chunk_id": "d21",
+        "source": "corpus/incidents/d21",
+        "category": "incidents",
+        "score": 0.8110829591751099,
+        "text": "Каждый инцидент должен быть задокументирован: время обнаружения, действия, принятые меры и итоговые выводы."
+      }
+    ],
+    "context_chars": 578,
+    "answer": "Требования к сбору и хранению журналов событий безопасности включают следующее:\n\n* События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S2].\n* Журналы должны храниться не менее 6 месяцев [S1].\n* Журналы должны быть доступны для расследований инцидентов [S1].",
+    "latency_s": 15.86,
+    "evaluation": {
+      "citations": [
+        2,
+        1,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q09",
+    "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+    "k": 4,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d37",
+      "d38",
+      "d39"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d37",
+        "chunk_id": "d37",
+        "source": "corpus/phishing/d37",
+        "category": "phishing",
+        "score": 0.8759950399398804,
+        "text": "Признаки фишингового письма: несовпадение адреса отправителя, срочность, просьба перейти по ссылке и ввести пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d38",
+        "chunk_id": "d38",
+        "source": "corpus/phishing/d38",
+        "category": "phishing",
+        "score": 0.8661148548126221,
+        "text": "При подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8103062510490417,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d39",
+        "chunk_id": "d39",
+        "source": "corpus/phishing/d39",
+        "category": "phishing",
+        "score": 0.8009987473487854,
+        "text": "Регулярное обучение сотрудников распознаванию фишинга снижает вероятность успешной атаки."
+      }
+    ],
+    "context_chars": 547,
+    "answer": "Признаками фишингового письма являются несовпадение адреса отправителя, срочность, а также просьба перейти по ссылке и ввести пароль [S1]. При подозрении на фишинг сотрудник должен не переходить по ссылкам и переслать письмо в службу ИБ [S2].",
+    "latency_s": 13.409,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q10",
+    "question": "Где хранить секреты и API-ключи приложения?",
+    "k": 4,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d30"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8912436962127686,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8334773778915405,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8253175616264343,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8224962949752808,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      }
+    ],
+    "context_chars": 602,
+    "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде [S2].",
+    "latency_s": 16.376,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q11",
+    "question": "Что такое модель OSI и какие уровни она включает?",
+    "k": 4,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7896768450737,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.782568097114563,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.7820336818695068,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d32",
+        "chunk_id": "d32",
+        "source": "corpus/devsec/d32",
+        "category": "devsec",
+        "score": 0.780559778213501,
+        "text": "Статический анализ кода (SAST) должен запускаться в CI для раннего обнаружения типовых уязвимостей."
+      }
+    ],
+    "context_chars": 588,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 9.346,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q12",
+    "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+    "k": 4,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.8264503479003906,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8249722719192505,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8185377717018127,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.8107192516326904,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      }
+    ],
+    "context_chars": 558,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 8.833,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q13",
+    "question": "Что такое архитектура Zero Trust?",
+    "k": 4,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7815337181091309,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.780010461807251,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.776687741279602,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d34",
+        "chunk_id": "d34",
+        "source": "corpus/monitoring/d34",
+        "category": "monitoring",
+        "score": 0.7762620449066162,
+        "text": "Настройте оповещения о серии неудачных попыток входа: это позволяет быстро заметить brute-force атаку."
+      }
+    ],
+    "context_chars": 609,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 8.473,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q14",
+    "question": "Как работает протокол OAuth 2.0?",
+    "k": 4,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d18",
+        "chunk_id": "d18",
+        "source": "corpus/network/d18",
+        "category": "network",
+        "score": 0.8191099762916565,
+        "text": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8012387752532959,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7968524694442749,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.7941001653671265,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      }
+    ],
+    "context_chars": 580,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 8.667,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q15",
+    "question": "Что такое квантовое шифрование и постквантовая криптография?",
+    "k": 4,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8004668951034546,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.7844753265380859,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.7791532278060913,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7715491056442261,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      }
+    ],
+    "context_chars": 578,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 11.773,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q01",
+    "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?",
+    "k": 8,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d01",
+      "d02"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.9060580134391785,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d02",
+        "chunk_id": "d02",
+        "source": "corpus/accounts/d02",
+        "category": "accounts",
+        "score": 0.8690211772918701,
+        "text": "Если пользователь сообщил о краже пароля, заблокируйте учётную запись до выяснения обстоятельств и инициируйте процедуру сброса пароля."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8357928991317749,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d17",
+        "chunk_id": "d17",
+        "source": "corpus/network/d17",
+        "category": "network",
+        "score": 0.8321163654327393,
+        "text": "Сегментация сети снижает ущерб от компрометации: рабочая станция пользователя не должна иметь прямой доступ к серверам баз данных."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d20",
+        "chunk_id": "d20",
+        "source": "corpus/incidents/d20",
+        "category": "incidents",
+        "score": 0.8307320475578308,
+        "text": "При обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8293512463569641,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.819057822227478,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d03",
+        "chunk_id": "d03",
+        "source": "corpus/accounts/d03",
+        "category": "accounts",
+        "score": 0.8180022835731506,
+        "text": "После сброса пароля проверьте журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа."
+      }
+    ],
+    "context_chars": 1290,
+    "answer": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль [S1]. Если пользователь сообщил о краже пароля, учётную запись следует заблокировать до выяснения обстоятельств и инициировать процедуру сброса пароля [S2]. После сброса пароля необходимо проверить журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа [S8].",
+    "latency_s": 24.52,
+    "evaluation": {
+      "citations": [
+        1,
+        2,
+        8
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q02",
+    "question": "Как часто и каким образом следует проверять резервные копии?",
+    "k": 8,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d06",
+      "d07"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d07",
+        "chunk_id": "d07",
+        "source": "corpus/backup/d07",
+        "category": "backup",
+        "score": 0.8843615055084229,
+        "text": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал с фиксацией результатов в журнале."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d06",
+        "chunk_id": "d06",
+        "source": "corpus/backup/d06",
+        "category": "backup",
+        "score": 0.8719889521598816,
+        "text": "Резервные копии критичных систем должны периодически проверяться восстановлением на тестовой площадке."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d09",
+        "chunk_id": "d09",
+        "source": "corpus/backup/d09",
+        "category": "backup",
+        "score": 0.8633623123168945,
+        "text": "Схема резервного копирования 3-2-1: три копии данных, два разных носителя, одна копия вне офиса."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8567460179328918,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d13",
+        "chunk_id": "d13",
+        "source": "corpus/access/d13",
+        "category": "access",
+        "score": 0.8214550018310547,
+        "text": "Доступ к критичным системам должен пересматриваться не реже раза в полгода и по результатам проверки лишние права отзываться."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.8207906484603882,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8134278059005737,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8115298748016357,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      }
+    ],
+    "context_chars": 1177,
+    "answer": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал [S1], при этом результаты проверки необходимо фиксировать в журнале [S1]. Для критичных систем резервные копии должны периодически проверяться путем восстановления на тестовой площадке [S2].",
+    "latency_s": 16.535,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q03",
+    "question": "Какие требования предъявляются к аутентификации администраторов?",
+    "k": 8,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d10",
+      "d12"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8728286027908325,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d12",
+        "chunk_id": "d12",
+        "source": "corpus/access/d12",
+        "category": "access",
+        "score": 0.8175355195999146,
+        "text": "Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.8172413110733032,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8170995712280273,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.8163907527923584,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d11",
+        "chunk_id": "d11",
+        "source": "corpus/access/d11",
+        "category": "access",
+        "score": 0.8131476640701294,
+        "text": "Принцип наименьших привилегий требует выдавать пользователю минимальный набор прав, необходимый для выполнения его задач."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.8101109266281128,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d05",
+        "chunk_id": "d05",
+        "source": "corpus/accounts/d05",
+        "category": "accounts",
+        "score": 0.8086564540863037,
+        "text": "Пароли должны соответствовать политике сложности: не менее 12 символов, буквы разных регистров, цифры и специальные символы."
+      }
+    ],
+    "context_chars": 1270,
+    "answer": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи [S1]. Привилегированные учётные записи администраторов не должны использоваться для повседневной работы с почтой и браузером [S2].",
+    "latency_s": 19.689,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q04",
+    "question": "Какие правила должны применяться к межсетевому экрану?",
+    "k": 8,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d15",
+      "d16"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d15",
+        "chunk_id": "d15",
+        "source": "corpus/network/d15",
+        "category": "network",
+        "score": 0.8408337831497192,
+        "text": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.8097114562988281,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d20",
+        "chunk_id": "d20",
+        "source": "corpus/incidents/d20",
+        "category": "incidents",
+        "score": 0.8055412769317627,
+        "text": "При обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d17",
+        "chunk_id": "d17",
+        "source": "corpus/network/d17",
+        "category": "network",
+        "score": 0.800452709197998,
+        "text": "Сегментация сети снижает ущерб от компрометации: рабочая станция пользователя не должна иметь прямой доступ к серверам баз данных."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.7938337326049805,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7931508421897888,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.7923214435577393,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.7920119166374207,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      }
+    ],
+    "context_chars": 1180,
+    "answer": "Межсетевой экран должен разрешать только те порты и протоколы, которые необходимы для работы сервиса [S1]. При изменении архитектуры системы правила firewall подлежат пересмотру, а устаревшие правила следует удалять [S2].",
+    "latency_s": 19.602,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q05",
+    "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?",
+    "k": 8,
+    "has_answer": true,
+    "type": "paraphrase",
+    "expected_sources": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d19",
+        "chunk_id": "d19",
+        "source": "corpus/incidents/d19",
+        "category": "incidents",
+        "score": 0.8704807162284851,
+        "text": "Реагирование на инцидент начинается с классификации события и назначения ответственного аналитика."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.8386861085891724,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8267190456390381,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d21",
+        "chunk_id": "d21",
+        "source": "corpus/incidents/d21",
+        "category": "incidents",
+        "score": 0.8233228325843811,
+        "text": "Каждый инцидент должен быть задокументирован: время обнаружения, действия, принятые меры и итоговые выводы."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d20",
+        "chunk_id": "d20",
+        "source": "corpus/incidents/d20",
+        "category": "incidents",
+        "score": 0.8171799182891846,
+        "text": "При обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d22",
+        "chunk_id": "d22",
+        "source": "corpus/incidents/d22",
+        "category": "incidents",
+        "score": 0.8169839978218079,
+        "text": "После устранения инцидента проводится разбор причин и обновляются регламенты, чтобы предотвратить повторение."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.8027696013450623,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d36",
+        "chunk_id": "d36",
+        "source": "corpus/monitoring/d36",
+        "category": "monitoring",
+        "score": 0.8006006479263306,
+        "text": "Аномалии в трафике (резкий рост исходящего объёма) должны фиксироваться и эскалироваться ответственному."
+      }
+    ],
+    "context_chars": 1198,
+    "answer": "Процесс реагирования на инцидент включает следующие этапы и требования:\n\n* **Начало реагирования:** процесс начинается с классификации события и назначения ответственного аналитика [S1].\n* **Мониторинг и обнаружение:** события безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S3]. Аномалии в трафике (например, резкий рост исходящего объёма) должны фиксироваться и эскалироваться ответственному [S8].\n* **Первоочередные действия:** при обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики [S5].\n* **Эскалация:** инцидент эскалируется на уровень руководства при риске утечки данных или простоя критичных сервисов [S2].\n* **Документирование:** каждый инцидент должен быть задокументирован (время обнаружения, действия, принятые меры и итоговые выводы) [S4].\n* **Завершение и анализ:** после устранения инцидента проводится разбор причин и обновляются регламенты, чтобы предотвратить повторение [S6].",
+    "latency_s": 29.151,
+    "evaluation": {
+      "citations": [
+        1,
+        3,
+        8,
+        5,
+        2,
+        4,
+        6
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q06",
+    "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?",
+    "k": 8,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d24",
+      "d27"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8576405048370361,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.8457478284835815,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8404929041862488,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8160278797149658,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8151148557662964,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.8113515377044678,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8109298944473267,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8017065525054932,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      }
+    ],
+    "context_chars": 1151,
+    "answer": "При передаче данных между внешними системами необходимо использовать шифрование TLS версии не ниже 1.2 [S2]. При этом использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается [S1].",
+    "latency_s": 19.493,
+    "evaluation": {
+      "citations": [
+        2,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q07",
+    "question": "Как защитить веб-приложение от SQL-инъекций и XSS?",
+    "k": 8,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d28",
+      "d29"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.9033316373825073,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d29",
+        "chunk_id": "d29",
+        "source": "corpus/devsec/d29",
+        "category": "devsec",
+        "score": 0.8421427011489868,
+        "text": "Для предотвращения XSS весь пользовательский ввод должен экранироваться при выводе и валидироваться на входе."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8331804275512695,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8308860063552856,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8238384127616882,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.821492075920105,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.8181565999984741,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d02",
+        "chunk_id": "d02",
+        "source": "corpus/accounts/d02",
+        "category": "accounts",
+        "score": 0.8178462982177734,
+        "text": "Если пользователь сообщил о краже пароля, заблокируйте учётную запись до выяснения обстоятельств и инициируйте процедуру сброса пароля."
+      }
+    ],
+    "context_chars": 1155,
+    "answer": "Для защиты веб-приложения от SQL-инъекций необходимо использовать параметризованные запросы и ORM [S1]. Для предотвращения XSS весь пользовательский ввод должен валидироваться на входе и экранироваться при выводе [S2].",
+    "latency_s": 17.449,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q08",
+    "question": "Какие требования к сбору и хранению журналов событий безопасности?",
+    "k": 8,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d33",
+      "d34",
+      "d35"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d35",
+        "chunk_id": "d35",
+        "source": "corpus/monitoring/d35",
+        "category": "monitoring",
+        "score": 0.867028534412384,
+        "text": "Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8299434185028076,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8148218989372253,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d21",
+        "chunk_id": "d21",
+        "source": "corpus/incidents/d21",
+        "category": "incidents",
+        "score": 0.8110829591751099,
+        "text": "Каждый инцидент должен быть задокументирован: время обнаружения, действия, принятые меры и итоговые выводы."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8060469627380371,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8050886392593384,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d03",
+        "chunk_id": "d03",
+        "source": "corpus/accounts/d03",
+        "category": "accounts",
+        "score": 0.8032101392745972,
+        "text": "После сброса пароля проверьте журналы входа за последние 24 часа на предмет подозрительных IP и необычного времени доступа."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d07",
+        "chunk_id": "d07",
+        "source": "corpus/backup/d07",
+        "category": "backup",
+        "score": 0.7991195321083069,
+        "text": "Проверка восстановления резервной копии должна выполняться не реже раза в квартал с фиксацией результатов в журнале."
+      }
+    ],
+    "context_chars": 1227,
+    "answer": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения [S2]. Журналы должны храниться не менее 6 месяцев и быть доступны для расследований инцидентов [S1].",
+    "latency_s": 16.987,
+    "evaluation": {
+      "citations": [
+        2,
+        1
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q09",
+    "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?",
+    "k": 8,
+    "has_answer": true,
+    "type": "multi_source",
+    "expected_sources": [
+      "d37",
+      "d38",
+      "d39"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d37",
+        "chunk_id": "d37",
+        "source": "corpus/phishing/d37",
+        "category": "phishing",
+        "score": 0.8759950399398804,
+        "text": "Признаки фишингового письма: несовпадение адреса отправителя, срочность, просьба перейти по ссылке и ввести пароль."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d38",
+        "chunk_id": "d38",
+        "source": "corpus/phishing/d38",
+        "category": "phishing",
+        "score": 0.8661148548126221,
+        "text": "При подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8103062510490417,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d39",
+        "chunk_id": "d39",
+        "source": "corpus/phishing/d39",
+        "category": "phishing",
+        "score": 0.8009987473487854,
+        "text": "Регулярное обучение сотрудников распознаванию фишинга снижает вероятность успешной атаки."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d02",
+        "chunk_id": "d02",
+        "source": "corpus/accounts/d02",
+        "category": "accounts",
+        "score": 0.8005748391151428,
+        "text": "Если пользователь сообщил о краже пароля, заблокируйте учётную запись до выяснения обстоятельств и инициируйте процедуру сброса пароля."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d36",
+        "chunk_id": "d36",
+        "source": "corpus/monitoring/d36",
+        "category": "monitoring",
+        "score": 0.7997610569000244,
+        "text": "Аномалии в трафике (резкий рост исходящего объёма) должны фиксироваться и эскалироваться ответственному."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.7987025380134583,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.796035647392273,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      }
+    ],
+    "context_chars": 1202,
+    "answer": "Признаками фишингового письма являются:\n* несовпадение адреса отправителя [S1];\n* срочность [S1];\n* просьба перейти по ссылке и ввести пароль [S1].\n\nПри подозрении на фишинг сотрудник должен переслать письмо в службу ИБ и не переходить по ссылкам [S2].",
+    "latency_s": 20.034,
+    "evaluation": {
+      "citations": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q10",
+    "question": "Где хранить секреты и API-ключи приложения?",
+    "k": 8,
+    "has_answer": true,
+    "type": "direct",
+    "expected_sources": [
+      "d30"
+    ],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.8912436962127686,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8334773778915405,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.8253175616264343,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8224962949752808,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.820659875869751,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.8109129667282104,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.810197651386261,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.8067102432250977,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      }
+    ],
+    "context_chars": 1171,
+    "answer": "API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории [S1]. Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде [S2].",
+    "latency_s": 18.374,
+    "evaluation": {
+      "citations": [
+        1,
+        2
+      ],
+      "citations_present": true,
+      "citations_valid": true,
+      "correct_source_cited": true,
+      "refusal": false,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q11",
+    "question": "Что такое модель OSI и какие уровни она включает?",
+    "k": 8,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7896768450737,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d23",
+        "chunk_id": "d23",
+        "source": "corpus/incidents/d23",
+        "category": "incidents",
+        "score": 0.782568097114563,
+        "text": "Эскалация инцидента на уровень руководства выполняется при риске утечки данных или простоя критичных сервисов."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.7820336818695068,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d32",
+        "chunk_id": "d32",
+        "source": "corpus/devsec/d32",
+        "category": "devsec",
+        "score": 0.780559778213501,
+        "text": "Статический анализ кода (SAST) должен запускаться в CI для раннего обнаружения типовых уязвимостей."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d20",
+        "chunk_id": "d20",
+        "source": "corpus/incidents/d20",
+        "category": "incidents",
+        "score": 0.7739477753639221,
+        "text": "При обнаружении инцидента необходимо изолировать затронутый хост от сети, сохранив образ памяти для последующей форензики."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d09",
+        "chunk_id": "d09",
+        "source": "corpus/backup/d09",
+        "category": "backup",
+        "score": 0.7738220691680908,
+        "text": "Схема резервного копирования 3-2-1: три копии данных, два разных носителя, одна копия вне офиса."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7733398675918579,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.7727355360984802,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      }
+    ],
+    "context_chars": 1175,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 12.433,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q12",
+    "question": "Какие требования GDPR предъявляются к обработке персональных данных?",
+    "k": 8,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.8264503479003906,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.8249722719192505,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.8185377717018127,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.8107192516326904,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d11",
+        "chunk_id": "d11",
+        "source": "corpus/access/d11",
+        "category": "access",
+        "score": 0.8092542290687561,
+        "text": "Принцип наименьших привилегий требует выдавать пользователю минимальный набор прав, необходимый для выполнения его задач."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d05",
+        "chunk_id": "d05",
+        "source": "corpus/accounts/d05",
+        "category": "accounts",
+        "score": 0.8046529293060303,
+        "text": "Пароли должны соответствовать политике сложности: не менее 12 символов, буквы разных регистров, цифры и специальные символы."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.803010880947113,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d01",
+        "chunk_id": "d01",
+        "source": "corpus/accounts/d01",
+        "category": "accounts",
+        "score": 0.801369309425354,
+        "text": "При подозрении на компрометацию учётной записи необходимо принудительно завершить активные сеансы пользователя и немедленно сменить пароль."
+      }
+    ],
+    "context_chars": 1231,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 11.835,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q13",
+    "question": "Что такое архитектура Zero Trust?",
+    "k": 8,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7815337181091309,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d16",
+        "chunk_id": "d16",
+        "source": "corpus/network/d16",
+        "category": "network",
+        "score": 0.780010461807251,
+        "text": "Правила firewall подлежат пересмотру при изменении архитектуры системы: устаревшие правила следует удалять."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.776687741279602,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d34",
+        "chunk_id": "d34",
+        "source": "corpus/monitoring/d34",
+        "category": "monitoring",
+        "score": 0.7762620449066162,
+        "text": "Настройте оповещения о серии неудачных попыток входа: это позволяет быстро заметить brute-force атаку."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7717472314834595,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d32",
+        "chunk_id": "d32",
+        "source": "corpus/devsec/d32",
+        "category": "devsec",
+        "score": 0.7710109353065491,
+        "text": "Статический анализ кода (SAST) должен запускаться в CI для раннего обнаружения типовых уязвимостей."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d17",
+        "chunk_id": "d17",
+        "source": "corpus/network/d17",
+        "category": "network",
+        "score": 0.7657912969589233,
+        "text": "Сегментация сети снижает ущерб от компрометации: рабочая станция пользователя не должна иметь прямой доступ к серверам баз данных."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.7654012441635132,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      }
+    ],
+    "context_chars": 1183,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 10.842,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q14",
+    "question": "Как работает протокол OAuth 2.0?",
+    "k": 8,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d18",
+        "chunk_id": "d18",
+        "source": "corpus/network/d18",
+        "category": "network",
+        "score": 0.8191099762916565,
+        "text": "Для удалённого доступа сотрудников используется корпоративный VPN с двухфакторной аутентификацией."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d25",
+        "chunk_id": "d25",
+        "source": "corpus/crypto/d25",
+        "category": "crypto",
+        "score": 0.8012387752532959,
+        "text": "Для хранения паролей пользователей применяется стойкое хеширование с солью, например bcrypt или Argon2."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7968524694442749,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d10",
+        "chunk_id": "d10",
+        "source": "corpus/access/d10",
+        "category": "access",
+        "score": 0.7941001653671265,
+        "text": "Для административного доступа следует применять многофакторную аутентификацию и отдельные привилегированные учётные записи."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7939920425415039,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d40",
+        "chunk_id": "d40",
+        "source": "corpus/phishing/d40",
+        "category": "phishing",
+        "score": 0.7848352193832397,
+        "text": "Для проверки подозрительных ссылок используется песочница или сервис репутации URL."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d28",
+        "chunk_id": "d28",
+        "source": "corpus/devsec/d28",
+        "category": "devsec",
+        "score": 0.783413290977478,
+        "text": "Веб-приложения должны быть защищены от SQL-инъекций за счёт параметризованных запросов и ORM."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.7833359837532043,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      }
+    ],
+    "context_chars": 1150,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 11.327,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  },
+  {
+    "qid": "Q15",
+    "question": "Что такое квантовое шифрование и постквантовая криптография?",
+    "k": 8,
+    "has_answer": false,
+    "type": "off_topic",
+    "expected_sources": [],
+    "retrieved": [
+      {
+        "rank": 1,
+        "doc_id": "d26",
+        "chunk_id": "d26",
+        "source": "corpus/crypto/d26",
+        "category": "crypto",
+        "score": 0.8004668951034546,
+        "text": "Ключи шифрования должны храниться в специализированном хранилище (KMS, HSM) и не размещаться в исходном коде."
+      },
+      {
+        "rank": 2,
+        "doc_id": "d31",
+        "chunk_id": "d31",
+        "source": "corpus/devsec/d31",
+        "category": "devsec",
+        "score": 0.7844753265380859,
+        "text": "Перед релизом зависимости проходят проверку на известные уязвимости (CVE), а устаревшие пакеты обновляются."
+      },
+      {
+        "rank": 3,
+        "doc_id": "d08",
+        "chunk_id": "d08",
+        "source": "corpus/backup/d08",
+        "category": "backup",
+        "score": 0.7791532278060913,
+        "text": "Резервные копии следует хранить в изолированном от основной сети месте, чтобы защитить их от шифровальщика."
+      },
+      {
+        "rank": 4,
+        "doc_id": "d24",
+        "chunk_id": "d24",
+        "source": "corpus/crypto/d24",
+        "category": "crypto",
+        "score": 0.7715491056442261,
+        "text": "Данные при передаче между внешними системами должны быть защищены шифрованием TLS не ниже версии 1.2."
+      },
+      {
+        "rank": 5,
+        "doc_id": "d33",
+        "chunk_id": "d33",
+        "source": "corpus/monitoring/d33",
+        "category": "monitoring",
+        "score": 0.7713866233825684,
+        "text": "События безопасности должны собираться в централизованную систему логирования (SIEM) с защитой от изменения."
+      },
+      {
+        "rank": 6,
+        "doc_id": "d09",
+        "chunk_id": "d09",
+        "source": "corpus/backup/d09",
+        "category": "backup",
+        "score": 0.7708446979522705,
+        "text": "Схема резервного копирования 3-2-1: три копии данных, два разных носителя, одна копия вне офиса."
+      },
+      {
+        "rank": 7,
+        "doc_id": "d27",
+        "chunk_id": "d27",
+        "source": "corpus/crypto/d27",
+        "category": "crypto",
+        "score": 0.7706571221351624,
+        "text": "Использование устаревших алгоритмов (MD5, SHA-1, DES) для защиты данных не допускается."
+      },
+      {
+        "rank": 8,
+        "doc_id": "d30",
+        "chunk_id": "d30",
+        "source": "corpus/devsec/d30",
+        "category": "devsec",
+        "score": 0.7701541185379028,
+        "text": "Управление секретами в коде: API-ключи и токены должны храниться в переменных окружения или в secret manager, а не в репозитории."
+      }
+    ],
+    "context_chars": 1158,
+    "answer": "В предоставленных источниках недостаточно информации.",
+    "latency_s": 12.527,
+    "evaluation": {
+      "citations": [],
+      "citations_present": false,
+      "citations_valid": false,
+      "correct_source_cited": false,
+      "refusal": true,
+      "correct_behavior": true
+    }
+  }
+]

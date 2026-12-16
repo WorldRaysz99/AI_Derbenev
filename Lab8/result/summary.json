@@ -1,0 +1,38 @@
+{
+  "by_k": [
+    {
+      "k": 2,
+      "n_total": 15,
+      "n_with_answer": 10,
+      "n_without_answer": 5,
+      "avg_context_chars": 297.7,
+      "citations_valid_rate": 1.0,
+      "correct_source_cited_rate": 1.0,
+      "correct_refusal_rate": 1.0,
+      "avg_latency_s": 13.372
+    },
+    {
+      "k": 4,
+      "n_total": 15,
+      "n_with_answer": 10,
+      "n_without_answer": 5,
+      "avg_context_chars": 590.9,
+      "citations_valid_rate": 1.0,
+      "correct_source_cited_rate": 1.0,
+      "correct_refusal_rate": 1.0,
+      "avg_latency_s": 14.06
+    },
+    {
+      "k": 8,
+      "n_total": 15,
+      "n_with_answer": 10,
+      "n_without_answer": 5,
+      "avg_context_chars": 1194.5,
+      "citations_valid_rate": 1.0,
+      "correct_source_cited_rate": 1.0,
+      "correct_refusal_rate": 1.0,
+      "avg_latency_s": 17.387
+    }
+  ],
+  "timestamp": "2026-12-17T04:14:53.381240"
+}

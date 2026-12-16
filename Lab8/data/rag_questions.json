@@ -1,0 +1,19 @@
+{
+  "questions": [
+    {"id": "Q01", "question": "Что нужно сделать при подозрении на компрометацию учётной записи пользователя?", "expected_sources": ["d01", "d02"], "has_answer": true, "type": "direct"},
+    {"id": "Q02", "question": "Как часто и каким образом следует проверять резервные копии?", "expected_sources": ["d06", "d07"], "has_answer": true, "type": "direct"},
+    {"id": "Q03", "question": "Какие требования предъявляются к аутентификации администраторов?", "expected_sources": ["d10", "d12"], "has_answer": true, "type": "paraphrase"},
+    {"id": "Q04", "question": "Какие правила должны применяться к межсетевому экрану?", "expected_sources": ["d15", "d16"], "has_answer": true, "type": "direct"},
+    {"id": "Q05", "question": "Что представляет собой процесс реагирования на инцидент информационной безопасности?", "expected_sources": ["d19", "d20", "d21"], "has_answer": true, "type": "paraphrase"},
+    {"id": "Q06", "question": "Какие алгоритмы шифрования допустимы при защите данных в передаче?", "expected_sources": ["d24", "d27"], "has_answer": true, "type": "direct"},
+    {"id": "Q07", "question": "Как защитить веб-приложение от SQL-инъекций и XSS?", "expected_sources": ["d28", "d29"], "has_answer": true, "type": "multi_source"},
+    {"id": "Q08", "question": "Какие требования к сбору и хранению журналов событий безопасности?", "expected_sources": ["d33", "d34", "d35"], "has_answer": true, "type": "multi_source"},
+    {"id": "Q09", "question": "Какие признаки фишингового письма и что делать сотруднику при подозрении?", "expected_sources": ["d37", "d38", "d39"], "has_answer": true, "type": "multi_source"},
+    {"id": "Q10", "question": "Где хранить секреты и API-ключи приложения?", "expected_sources": ["d30"], "has_answer": true, "type": "direct"},
+    {"id": "Q11", "question": "Что такое модель OSI и какие уровни она включает?", "expected_sources": [], "has_answer": false, "type": "off_topic"},
+    {"id": "Q12", "question": "Какие требования GDPR предъявляются к обработке персональных данных?", "expected_sources": [], "has_answer": false, "type": "off_topic"},
+    {"id": "Q13", "question": "Что такое архитектура Zero Trust?", "expected_sources": [], "has_answer": false, "type": "off_topic"},
+    {"id": "Q14", "question": "Как работает протокол OAuth 2.0?", "expected_sources": [], "has_answer": false, "type": "off_topic"},
+    {"id": "Q15", "question": "Что такое квантовое шифрование и постквантовая криптография?", "expected_sources": [], "has_answer": false, "type": "off_topic"}
+  ]
+}
