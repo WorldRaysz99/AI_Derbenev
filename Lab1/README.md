@@ -41,6 +41,7 @@
 Lab1/
 ├──src/
 |  ├──main.py
+|  ├──.env
 ├──results/
 |  ├──results_Lab1_20261216_210356.csv
 |  ├──results_Lab1_20261216_210356.json
