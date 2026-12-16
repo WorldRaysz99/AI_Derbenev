@@ -9,13 +9,12 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 # ---------- Пути ----------
-LAB_DIR = Path(__file__).resolve().parent          # ...\Lab1
-ROOT_DIR = LAB_DIR.parent                          # ...\AI_Derbenew
+LAB_DIR = Path(__file__).resolve().parent
 RESULT_DIR = LAB_DIR / "result"
 RESULT_DIR.mkdir(exist_ok=True)
 
 # ---------- Загрузка .env из корня ----------
-load_dotenv(ROOT_DIR / ".env")
+load_dotenv(LAB_DIR / ".env")
 
 API_KEY = os.getenv("LLM_API_KEY")
 BASE_URL = os.getenv("LLM_BASE_URL")
@@ -27,7 +26,7 @@ SYSTEM_PROMPT = os.getenv(
 
 if not API_KEY or not BASE_URL or len(MODELS) < 2:
     raise SystemExit(
-        f"Проверьте {ROOT_DIR / '.env'}: нужны LLM_API_KEY, LLM_BASE_URL "
+        f"Проверьте {LAB_DIR / '.env'}: нужны LLM_API_KEY, LLM_BASE_URL "
         "и минимум две модели в LLM_MODELS через запятую."
     )
 
