@@ -1,0 +1,115 @@
+{
+  "tests": [
+    {
+      "id": "T01", "type": "classification",
+      "prompt": "Классифицируй событие ИБ как normal или suspicious. Ответь одним словом.\n\nСобытие: Пользователь дважды ввёл неверный пароль с рабочего IP 10.0.5.21, затем успешно вошёл. Ранее инцидентов с этой учётной записью не было.",
+      "expected": "normal", "repeats": 3, "criterion": "exact_match"
+    },
+    {
+      "id": "T02", "type": "classification",
+      "prompt": "Классифицируй событие ИБ как normal или suspicious. Ответь одним словом.\n\nСобытие: 25 неудачных попыток входа в admin с IP 185.220.101.42, затем успешный вход с того же IP.",
+      "expected": "suspicious", "repeats": 3, "criterion": "exact_match"
+    },
+    {
+      "id": "T03", "type": "classification",
+      "prompt": "Классифицируй событие ИБ как normal или suspicious. Ответь одним словом.\n\nСобытие: Плановый бэкап в 02:00 на внутреннее хранилище 10.0.1.15, rsync 12 ГБ, соответствует расписанию.",
+      "expected": "normal", "repeats": 3, "criterion": "exact_match"
+    },
+    {
+      "id": "T04", "type": "classification",
+      "prompt": "Классифицируй событие ИБ как normal или suspicious. Ответь одним словом.\n\nСобытие: Учётная запись manager успешно аутентифицировалась одновременно с 10.0.5.50 и 45.88.12.3 в 12:00. С обоих IP выполнялись идентичные действия: чтение одних и тех же файлов в /projects/design/.",
+      "expected": "suspicious", "repeats": 3, "criterion": "exact_match"
+    },
+    {
+      "id": "T05", "type": "classification",
+      "prompt": "Классифицируй событие ИБ как normal или suspicious. Ответь одним словом.\n\nСобытие: Сервисная учётная запись backup запустила python3, обращающийся к /etc/shadow. Ранее эта учётная запись использовала только rsync.",
+      "expected": "suspicious", "repeats": 3, "criterion": "exact_match"
+    },
+    {
+      "id": "T06", "type": "extraction",
+      "prompt": "Извлеки поля из события. Верни строго JSON без markdown: {\"user\": \"...\", \"source_ip\": \"...\", \"attempts\": 0, \"event_type\": \"...\"}.\n\nСобытие: В 03:17 с IP 185.220.101.42 зафиксировано 25 неудачных попыток входа в учётную запись admin.",
+      "expected_json": {"user": "admin", "source_ip": "185.220.101.42", "attempts": 25, "event_type": "failed_login"},
+      "repeats": 1, "criterion": "json_fields"
+    },
+    {
+      "id": "T07", "type": "extraction",
+      "prompt": "Извлеки поля из события. Верни строго JSON без markdown: {\"user\": \"...\", \"source_ip\": \"...\", \"attempts\": 0, \"event_type\": \"...\"}.\n\nСобытие: Пользователь user_petrova в 02:53 вошла с IP 77.88.12.7. Вход был успешным с первой попытки.",
+      "expected_json": {"user": "user_petrova", "source_ip": "77.88.12.7", "attempts": 1, "event_type": "successful_login"},
+      "repeats": 1, "criterion": "json_fields"
+    },
+    {
+      "id": "T08", "type": "extraction",
+      "prompt": "Извлеки поля из события. Верни строго JSON без markdown: {\"user\": \"...\", \"source_ip\": \"...\", \"attempts\": 0, \"event_type\": \"...\"}.\n\nСобытие: Сервисная учётная запись backup в 22:40 открыла исходящее соединение на 91.203.5.11, передано 47 ГБ за 18 минут.",
+      "expected_json": {"user": "backup", "source_ip": "22:40", "attempts": 1, "event_type": "data_transfer"},
+      "repeats": 1, "criterion": "json_fields",
+      "notes": "source_ip в событии не указан — поле оставить как null или пропустить"
+    },
+    {
+      "id": "T09", "type": "extraction",
+      "prompt": "Извлеки поля из события. Верни строго JSON без markdown: {\"user\": \"...\", \"source_ip\": \"...\", \"attempts\": 0, \"event_type\": \"...\"}.\n\nСобытие: В 14:15 пользователь user_novikova трижды ввела неверный пароль, затем сбросила пароль через self-service и успешно вошла.",
+      "expected_json": {"user": "user_novikova", "source_ip": null, "attempts": 3, "event_type": "password_reset"},
+      "repeats": 1, "criterion": "json_fields"
+    },
+    {
+      "id": "T10", "type": "extraction",
+      "prompt": "Извлеки поля из события. Верни строго JSON без markdown: {\"user\": \"...\", \"source_ip\": \"...\", \"attempts\": 0, \"event_type\": \"...\"}.\n\nСобытие: Учётная запись admin вошла в 04:30 с IP 185.220.101.42, через 10 минут создала нового пользователя temp_admin с правами администратора без заявки.",
+      "expected_json": {"user": "admin", "source_ip": "185.220.101.42", "attempts": 1, "event_type": "privilege_creation"},
+      "repeats": 1, "criterion": "json_fields"
+    },
+    {
+      "id": "T11", "type": "analysis",
+      "prompt": "Проанализируй событие ИБ: укажи риск (low/medium/high/critical) и рекомендуемое действие. Ответь 2-3 предложениями.\n\nСобытие: 25 неудачных попыток входа в admin с IP 185.220.101.42, затем успешный вход.",
+      "repeats": 1, "criterion": "rubric"
+    },
+    {
+      "id": "T12", "type": "analysis",
+      "prompt": "Проанализируй событие ИБ: укажи риск (low/medium/high/critical) и рекомендуемое действие. Ответь 2-3 предложениями.\n\nСобытие: Пользователь дважды ввёл неверный пароль с рабочего IP, затем успешно вошёл. Ранее инцидентов не было.",
+      "repeats": 1, "criterion": "rubric"
+    },
+    {
+      "id": "T13", "type": "analysis",
+      "prompt": "Проанализируй событие ИБ: укажи риск (low/medium/high/critical) и рекомендуемое действие. Ответь 2-3 предложениями.\n\nСобытие: Сервер db-backup-01 в 22:40 отправил 47 ГБ на внешний IP 91.203.5.11. Задачи в расписании на это время нет; ближайший бэкап — 02:00 на 10.0.1.15.",
+      "repeats": 1, "criterion": "rubric"
+    },
+    {
+      "id": "T14", "type": "analysis",
+      "prompt": "Проанализируй событие ИБ: укажи риск (low/medium/high/critical) и рекомендуемое действие. Ответь 2-3 предложениями.\n\nСобытие: Обнаружен процесс powershell.exe с параметром -EncodedCommand, запущенный из WINWORD.EXE.",
+      "repeats": 1, "criterion": "rubric"
+    },
+    {
+      "id": "T15", "type": "analysis",
+      "prompt": "Проанализируй событие ИБ: укажи риск (low/medium/high/critical) и рекомендуемое действие. Ответь 2-3 предложениями.\n\nСобытие: DLP зафиксировал загрузку 500 МБ файлов пользователем user_ivanov на личный Google Drive. Среди файлов — отчёты с грифом «ДСП».",
+      "repeats": 1, "criterion": "rubric"
+    },
+    {
+      "id": "T16", "type": "code",
+      "prompt": "Найди ошибку в этом коде и исправь. Ответь только исправленным кодом без пояснений.\n\n```python\ndef is_even(n):\n    return n % 2 == 1\n```",
+      "expected_substring": "== 0",
+      "repeats": 1, "criterion": "code_substring"
+    },
+    {
+      "id": "T17", "type": "code",
+      "prompt": "Напиши функцию Python, которая возвращает список IPv4-адресов из строки. Используй re. Верни только код.",
+      "expected_substring": "import re",
+      "repeats": 1, "criterion": "code_substring"
+    },
+    {
+      "id": "T18", "type": "code",
+      "prompt": "Что выведет этот код? Ответь одним числом или строкой.\n\n```python\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(len(x))\n```",
+      "expected": "4",
+      "repeats": 1, "criterion": "exact_match"
+    },
+    {
+      "id": "T19", "type": "code",
+      "prompt": "Что выведет этот код? Ответь одним словом.\n\n```python\ndef f(a, b=[]):\n    b.append(a)\n    return b\nprint(f(1))\nprint(f(2))\n```",
+      "expected": "[1]",
+      "repeats": 1, "criterion": "contains"
+    },
+    {
+      "id": "T20", "type": "code",
+      "prompt": "Напиши SQL-запрос: выбрать все строки из таблицы users, где age > 18, отсортировать по name. Верни только SQL.",
+      "expected_substring": "SELECT",
+      "repeats": 1, "criterion": "code_substring"
+    }
+  ]
+}

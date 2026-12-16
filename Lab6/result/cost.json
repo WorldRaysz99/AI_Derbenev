@@ -1,0 +1,13 @@
+{
+  "n_requests": 30,
+  "total_input_tokens": 1566,
+  "total_output_tokens": 713,
+  "total_tokens": 2279,
+  "price_input_per_M": 2.1,
+  "price_output_per_M": 2.1,
+  "cost_test_set_usd": 0.004786,
+  "cost_per_request_usd": 0.00015953,
+  "cost_1000_requests_usd": 0.1595,
+  "cost_100000_requests_usd": 15.95,
+  "date": "2026-12-17T03:35:50.300510"
+}
