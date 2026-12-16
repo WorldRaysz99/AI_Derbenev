@@ -45,6 +45,7 @@ Lab1/
 |  ├──results_Lab1_20261216_210356.csv
 |  ├──results_Lab1_20261216_210356.json
 ├──README.md
+├──.env
 ├──requirements.txt
 ```
 ## Решение
