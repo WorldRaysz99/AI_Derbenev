@@ -69,8 +69,6 @@ lab-13-geo/  (Lab13/)
 ├── results/
 │   ├── summary.csv          # сводная таблица метрик
 │   └── charts/              # 01..03 .png
-├── report/
-│   └── report.md            # итоговый отчёт
 └── tests/
     └── test_geo_audit.py    # pytest-тесты (5 обязательных + инварианты)
 ```
