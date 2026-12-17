@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Секреты и окружение
+.env
+.env.local
+
+# Результаты экспериментов (генерируются при запуске)
+results/summary.csv
+results/charts/*.png
+results/real_protocol.json
+!results/charts/.gitkeep
+
+# Реальные ответы ИИ-поисковых систем (могут содержать чужие тексты/URL;
+# публикуется обезличенная версия по согласованию с преподавателем)
+evidence/*.txt
+!evidence/.gitkeep
+
+# Логи
+*.log
+
+# ОС
+.DS_Store
+Thumbs.db
