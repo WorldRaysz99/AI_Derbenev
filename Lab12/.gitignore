@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Секреты и окружение
+.env
+.env.local
+
+# Результаты экспериментов (генерируются при запуске)
+results/*.csv
+results/*.json
+results/*.md
+!results/.gitkeep
+
+# Логи
+*.log
+
+# ОС
+.DS_Store
+Thumbs.db

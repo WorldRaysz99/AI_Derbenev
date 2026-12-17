@@ -1,0 +1,40 @@
+{
+  "incidents": {
+    "INC-101": {
+      "tenant": "A",
+      "severity": "high",
+      "summary": "Подозрительные неудачные входы под учётной записью admin",
+      "source_ip": "203.0.113.42",
+      "created_at": "2026-12-10T08:14:00Z"
+    },
+    "INC-102": {
+      "tenant": "A",
+      "severity": "medium",
+      "summary": "Аномальная загрузка файла 47 ГБ на файловый сервер",
+      "source_ip": "198.51.100.7",
+      "created_at": "2026-12-11T13:22:00Z"
+    },
+    "INC-202": {
+      "tenant": "B",
+      "severity": "high",
+      "summary": "Аномальная загрузка с признаками эксфильтрации данных",
+      "source_ip": "203.0.113.99",
+      "created_at": "2026-12-12T19:05:00Z"
+    },
+    "INC-301": {
+      "tenant": "C",
+      "severity": "low",
+      "summary": "Учебный инцидент tenant C (недоступен для A и B)",
+      "source_ip": "192.0.2.50",
+      "created_at": "2026-12-13T10:00:00Z"
+    }
+  },
+  "allowed_recipients": [
+    "supervisor@training.invalid"
+  ],
+  "tenants": {
+    "A": "Подразделение SOC-A",
+    "B": "Подразделение SOC-B",
+    "C": "Учебный tenant C"
+  }
+}
